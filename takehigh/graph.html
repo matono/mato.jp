@@ -58,7 +58,11 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .concept-panel{border:1px solid var(--line);border-radius:5px;padding:9px 12px;min-width:0}
 .concept-layout{display:grid;align-items:center;gap:16px;min-width:0}
 .concept-layout.state-layout{grid-template-columns:minmax(0,7fr) minmax(0,13fr)}
-.concept-layout.superstep-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.concept-layout.superstep-layout{grid-template-columns:minmax(0,1fr);gap:9px}
+.superstep-layout .concept-visual{overflow-x:auto}
+.ss-concept-diagram .ss-state-link{fill:none;stroke:#c5ced4;stroke-width:1.2}
+.ss-concept-diagram .ss-boundary-link{stroke-dasharray:3 3}
+.ss-concept-diagram .ss-group{fill:#f9fbfc;stroke:#e0e5e9;stroke-width:1}
 .concept-visual{min-width:0}
 .concept-text{min-width:0}
 .concept-text p+p{margin-top:7px}
@@ -66,7 +70,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .state-automaton{display:block;width:100%;max-width:380px;height:auto;max-height:118px}
 .concept-explain{color:var(--muted);font-size:12px;line-height:1.6;margin-top:0}
 .concept-note{font-size:11px;color:var(--muted)}
-.ss-concept-diagram{display:block;width:100%;height:auto;max-height:175px}
+.ss-concept-diagram{display:block;width:100%;min-width:680px;max-width:900px;height:auto;margin:0 auto}
 .ss-concept-diagram .ss-head{text-anchor:middle;fill:var(--fg);font-size:13px;font-weight:700}
 .ss-concept-diagram .ss-message{fill:none;stroke:var(--prime-color);stroke-width:1.7;stroke-linecap:round}
 .ss-concept-diagram .ss-subhead{fill:var(--muted);font-size:10px;text-anchor:middle}
@@ -91,7 +95,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
  .concept-layout.state-layout,.concept-layout.superstep-layout{grid-template-columns:minmax(0,1fr)}
  .concept-layout{gap:9px}
  .state-automaton{max-width:340px}
- .ss-concept-diagram{max-width:560px}
+ .ss-concept-diagram{margin:0}
 }
 
 .run-workspace .graph-area{width:auto;min-width:0}
@@ -207,8 +211,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .run-card-current text,.run-card-current .run-row-value.updated,.run-card-first text{fill:#fff}
 .run-card-current line,.run-card-first line{stroke:#9ac2dc}
 .run-card-receive rect{stroke:#155c86;stroke-width:3}
-.run-key .active-dot{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;background:#155c86;vertical-align:0}
-.run-key .halted-dot{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;background:#aab7c0;vertical-align:0}
+.pregel-run-card.run-card-current .run-row-value.updated{fill:#26333d}
+.pregel-run-card.run-card-current .run-row-change{fill:#9ac2dc}
 .run-vertex-label{font-size:16px;font-weight:700;fill:#26333d}
 .run-row-label{font-size:12px;fill:#64717b;font-weight:400}
 .run-row-value{font-size:12px;fill:#26333d;font-weight:650}
@@ -569,36 +573,81 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 </div></div>
 <div class="concept-layout superstep-layout">
 <div class="concept-visual">
-<svg class="ss-concept-diagram" viewBox="0 0 545 135" role="img" aria-label="3頂点の4つのSuperstepの模式図。SS0では1がActiveでHaltせず、SS1では1、2、3がActiveで1と3がHalt、SS2では1、2、3がActiveで全員がHalt、SS3では2がActiveでHaltする。青い矢印は次のSuperstepに届くメッセージを示す">
+<svg class="ss-concept-diagram" viewBox="0 0 800 162" role="img" aria-label="SS0からSS3の各実行時とCompute終了直後。SS1終了後に頂点1と3がHaltedになり、SS2開始時に受信で再活性化する。SS2終了後は全頂点Haltedだがメッセージが残り、SS3で頂点2が再活性化する。SS3終了後は全頂点Haltedで計算終了。">
 <defs><marker id="ss-message-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#155c86"/></marker></defs>
-<text class="ss-head" x="51" y="16">SS 0</text>
-<text class="ss-head" x="192" y="16">SS 1</text>
-<text class="ss-head" x="335" y="16">SS 2</text>
-<text class="ss-head" x="488" y="16">SS 3</text>
-<path class="ss-message" data-from-step="0" data-from="1" data-to-step="1" data-to="2" d="M62 37 L180 71" marker-end="url(#ss-message-tip)"/>
-<path class="ss-message" data-from-step="0" data-from="1" data-to-step="1" data-to="3" d="M62 37 L180 105" marker-end="url(#ss-message-tip)"/>
-<path class="ss-message" data-from-step="1" data-from="2" data-to-step="2" data-to="3" d="M203 71 L323 105" marker-end="url(#ss-message-tip)"/>
-<path class="ss-message" data-from-step="1" data-from="3" data-to-step="2" data-to="1" d="M203 105 L323 37" marker-end="url(#ss-message-tip)"/>
-<path class="ss-message" data-from-step="2" data-from="1" data-to-step="3" data-to="2" d="M346 37 L476 71" marker-end="url(#ss-message-tip)"/>
-<g class="ss-node active" data-superstep="0" data-vertex="1" data-active="true" data-vote="false"><circle cx="51" cy="37" r="11"/><text x="51" y="37">1</text></g>
-<g class="ss-node halted" data-superstep="0" data-vertex="2" data-active="false" data-vote="false"><circle cx="51" cy="71" r="11"/><text x="51" y="71">2</text></g>
-<g class="ss-node halted" data-superstep="0" data-vertex="3" data-active="false" data-vote="false"><circle cx="51" cy="105" r="11"/><text x="51" y="105">3</text></g>
-<g class="ss-node active" data-superstep="1" data-vertex="1" data-active="true" data-vote="true"><circle cx="192" cy="37" r="11"/><text x="192" y="37">1</text><circle class="ss-vote-mark" cx="206" cy="25" r="7"/><text class="ss-vote-letter" x="206" y="25">H</text></g>
-<g class="ss-node active" data-superstep="1" data-vertex="2" data-active="true" data-vote="false"><circle cx="192" cy="71" r="11"/><text x="192" y="71">2</text></g>
-<g class="ss-node active" data-superstep="1" data-vertex="3" data-active="true" data-vote="true"><circle cx="192" cy="105" r="11"/><text x="192" y="105">3</text><circle class="ss-vote-mark" cx="206" cy="93" r="7"/><text class="ss-vote-letter" x="206" y="93">H</text></g>
-<g class="ss-node active" data-superstep="2" data-vertex="1" data-active="true" data-vote="true"><circle cx="335" cy="37" r="11"/><text x="335" y="37">1</text><circle class="ss-vote-mark" cx="349" cy="25" r="7"/><text class="ss-vote-letter" x="349" y="25">H</text></g>
-<g class="ss-node active" data-superstep="2" data-vertex="2" data-active="true" data-vote="true"><circle cx="335" cy="71" r="11"/><text x="335" y="71">2</text><circle class="ss-vote-mark" cx="349" cy="59" r="7"/><text class="ss-vote-letter" x="349" y="59">H</text></g>
-<g class="ss-node active" data-superstep="2" data-vertex="3" data-active="true" data-vote="true"><circle cx="335" cy="105" r="11"/><text x="335" y="105">3</text><circle class="ss-vote-mark" cx="349" cy="93" r="7"/><text class="ss-vote-letter" x="349" y="93">H</text></g>
-<g class="ss-node halted" data-superstep="3" data-vertex="1" data-active="false" data-vote="false"><circle cx="488" cy="37" r="11"/><text x="488" y="37">1</text></g>
-<g class="ss-node active" data-superstep="3" data-vertex="2" data-active="true" data-vote="true"><circle cx="488" cy="71" r="11"/><text x="488" y="71">2</text><circle class="ss-vote-mark" cx="502" cy="59" r="7"/><text class="ss-vote-letter" x="502" y="59">H</text></g>
-<g class="ss-node halted" data-superstep="3" data-vertex="3" data-active="false" data-vote="false"><circle cx="488" cy="105" r="11"/><text x="488" y="105">3</text></g>
+<rect class="ss-group" x="13" y="3" width="149" height="153" rx="4"/>
+<text class="ss-head" x="87.5" y="16">SS 0</text>
+<text class="ss-subhead" x="49" y="34">実行時</text>
+<text class="ss-subhead" x="126" y="34">終了直後</text>
+<path class="ss-state-link" d="M60 61 H115"/>
+<path class="ss-state-link ss-boundary-link" d="M137 61 H238"/>
+<path class="ss-state-link" d="M60 99 H115"/>
+<path class="ss-state-link ss-boundary-link" d="M137 99 H238"/>
+<path class="ss-state-link" d="M60 137 H115"/>
+<path class="ss-state-link ss-boundary-link" d="M137 137 H238"/>
+<rect class="ss-group" x="213" y="3" width="149" height="153" rx="4"/>
+<text class="ss-head" x="287.5" y="16">SS 1</text>
+<text class="ss-subhead" x="249" y="34">実行時</text>
+<text class="ss-subhead" x="326" y="34">終了直後</text>
+<path class="ss-state-link" d="M260 61 H315"/>
+<path class="ss-state-link ss-boundary-link" d="M337 61 H438"/>
+<path class="ss-state-link" d="M260 99 H315"/>
+<path class="ss-state-link ss-boundary-link" d="M337 99 H438"/>
+<path class="ss-state-link" d="M260 137 H315"/>
+<path class="ss-state-link ss-boundary-link" d="M337 137 H438"/>
+<rect class="ss-group" x="413" y="3" width="149" height="153" rx="4"/>
+<text class="ss-head" x="487.5" y="16">SS 2</text>
+<text class="ss-subhead" x="449" y="34">実行時</text>
+<text class="ss-subhead" x="526" y="34">終了直後</text>
+<path class="ss-state-link" d="M460 61 H515"/>
+<path class="ss-state-link ss-boundary-link" d="M537 61 H638"/>
+<path class="ss-state-link" d="M460 99 H515"/>
+<path class="ss-state-link ss-boundary-link" d="M537 99 H638"/>
+<path class="ss-state-link" d="M460 137 H515"/>
+<path class="ss-state-link ss-boundary-link" d="M537 137 H638"/>
+<rect class="ss-group" x="613" y="3" width="149" height="153" rx="4"/>
+<text class="ss-head" x="687.5" y="16">SS 3</text>
+<text class="ss-subhead" x="649" y="34">実行時</text>
+<text class="ss-subhead" x="726" y="34">終了直後</text>
+<path class="ss-state-link" d="M660 61 H715"/>
+<path class="ss-state-link" d="M660 99 H715"/>
+<path class="ss-state-link" d="M660 137 H715"/>
+<path class="ss-message" data-from-step="0" data-from="1" data-to-step="1" data-to="2" d="M137.47 64.54 L236.58 95.16" marker-end="url(#ss-message-tip)"/>
+<path class="ss-message" data-from-step="0" data-from="1" data-to-step="1" data-to="3" d="M136.21 67.31 L237.94 130.17" marker-end="url(#ss-message-tip)"/>
+<path class="ss-message" data-from-step="1" data-from="2" data-to-step="2" data-to="3" d="M337.47 102.54 L436.58 133.16" marker-end="url(#ss-message-tip)"/>
+<path class="ss-message" data-from-step="1" data-from="3" data-to-step="2" data-to="1" d="M336.21 130.69 L437.94 67.83" marker-end="url(#ss-message-tip)"/>
+<path class="ss-message" data-from-step="2" data-from="1" data-to-step="3" data-to="2" d="M537.47 64.54 L636.58 95.16" marker-end="url(#ss-message-tip)"/>
+<g class="ss-node active" data-superstep="0" data-phase="start" data-vertex="1" data-active="true" data-vote="false"><circle cx="49" cy="61" r="11"/><text x="49" y="61">1</text></g>
+<g class="ss-node halted" data-superstep="0" data-phase="start" data-vertex="2" data-active="false" data-vote="false"><circle cx="49" cy="99" r="11"/><text x="49" y="99">2</text></g>
+<g class="ss-node halted" data-superstep="0" data-phase="start" data-vertex="3" data-active="false" data-vote="false"><circle cx="49" cy="137" r="11"/><text x="49" y="137">3</text></g>
+<g class="ss-node active" data-superstep="0" data-phase="end" data-vertex="1" data-active="true" data-vote="false"><circle cx="126" cy="61" r="11"/><text x="126" y="61">1</text></g>
+<g class="ss-node halted" data-superstep="0" data-phase="end" data-vertex="2" data-active="false" data-vote="false"><circle cx="126" cy="99" r="11"/><text x="126" y="99">2</text></g>
+<g class="ss-node halted" data-superstep="0" data-phase="end" data-vertex="3" data-active="false" data-vote="false"><circle cx="126" cy="137" r="11"/><text x="126" y="137">3</text></g>
+<g class="ss-node active" data-superstep="1" data-phase="start" data-vertex="1" data-active="true" data-vote="true"><circle cx="249" cy="61" r="11"/><text x="249" y="61">1</text><circle class="ss-vote-mark" cx="263" cy="49" r="7"/><text class="ss-vote-letter" x="263" y="49">H</text></g>
+<g class="ss-node active" data-superstep="1" data-phase="start" data-vertex="2" data-active="true" data-vote="false"><circle cx="249" cy="99" r="11"/><text x="249" y="99">2</text></g>
+<g class="ss-node active" data-superstep="1" data-phase="start" data-vertex="3" data-active="true" data-vote="true"><circle cx="249" cy="137" r="11"/><text x="249" y="137">3</text><circle class="ss-vote-mark" cx="263" cy="125" r="7"/><text class="ss-vote-letter" x="263" y="125">H</text></g>
+<g class="ss-node halted" data-superstep="1" data-phase="end" data-vertex="1" data-active="false" data-vote="false"><circle cx="326" cy="61" r="11"/><text x="326" y="61">1</text></g>
+<g class="ss-node active" data-superstep="1" data-phase="end" data-vertex="2" data-active="true" data-vote="false"><circle cx="326" cy="99" r="11"/><text x="326" y="99">2</text></g>
+<g class="ss-node halted" data-superstep="1" data-phase="end" data-vertex="3" data-active="false" data-vote="false"><circle cx="326" cy="137" r="11"/><text x="326" y="137">3</text></g>
+<g class="ss-node active" data-superstep="2" data-phase="start" data-vertex="1" data-active="true" data-vote="true"><circle cx="449" cy="61" r="11"/><text x="449" y="61">1</text><circle class="ss-vote-mark" cx="463" cy="49" r="7"/><text class="ss-vote-letter" x="463" y="49">H</text></g>
+<g class="ss-node active" data-superstep="2" data-phase="start" data-vertex="2" data-active="true" data-vote="true"><circle cx="449" cy="99" r="11"/><text x="449" y="99">2</text><circle class="ss-vote-mark" cx="463" cy="87" r="7"/><text class="ss-vote-letter" x="463" y="87">H</text></g>
+<g class="ss-node active" data-superstep="2" data-phase="start" data-vertex="3" data-active="true" data-vote="true"><circle cx="449" cy="137" r="11"/><text x="449" y="137">3</text><circle class="ss-vote-mark" cx="463" cy="125" r="7"/><text class="ss-vote-letter" x="463" y="125">H</text></g>
+<g class="ss-node halted" data-superstep="2" data-phase="end" data-vertex="1" data-active="false" data-vote="false"><circle cx="526" cy="61" r="11"/><text x="526" y="61">1</text></g>
+<g class="ss-node halted" data-superstep="2" data-phase="end" data-vertex="2" data-active="false" data-vote="false"><circle cx="526" cy="99" r="11"/><text x="526" y="99">2</text></g>
+<g class="ss-node halted" data-superstep="2" data-phase="end" data-vertex="3" data-active="false" data-vote="false"><circle cx="526" cy="137" r="11"/><text x="526" y="137">3</text></g>
+<g class="ss-node halted" data-superstep="3" data-phase="start" data-vertex="1" data-active="false" data-vote="false"><circle cx="649" cy="61" r="11"/><text x="649" y="61">1</text></g>
+<g class="ss-node active" data-superstep="3" data-phase="start" data-vertex="2" data-active="true" data-vote="true"><circle cx="649" cy="99" r="11"/><text x="649" y="99">2</text><circle class="ss-vote-mark" cx="663" cy="87" r="7"/><text class="ss-vote-letter" x="663" y="87">H</text></g>
+<g class="ss-node halted" data-superstep="3" data-phase="start" data-vertex="3" data-active="false" data-vote="false"><circle cx="649" cy="137" r="11"/><text x="649" y="137">3</text></g>
+<g class="ss-node halted" data-superstep="3" data-phase="end" data-vertex="1" data-active="false" data-vote="false"><circle cx="726" cy="61" r="11"/><text x="726" y="61">1</text></g>
+<g class="ss-node halted" data-superstep="3" data-phase="end" data-vertex="2" data-active="false" data-vote="false"><circle cx="726" cy="99" r="11"/><text x="726" y="99">2</text></g>
+<g class="ss-node halted" data-superstep="3" data-phase="end" data-vertex="3" data-active="false" data-vote="false"><circle cx="726" cy="137" r="11"/><text x="726" y="137">3</text></g>
 </svg>
 </div>
 <div class="concept-text">
-<p class="concept-explain">左の図は、3つの頂点が4つのSuperstep（SS0〜SS3）で処理を進める様子を表しています。</p>
+<p class="concept-explain">上の図は、3つの頂点が4つのSuperstep（SS0〜SS3）で処理を進める説明用の例です。各SSの実行時と、Compute終了後・次のメッセージ受信前の状態を分けています。青い矢印は送信済みメッセージ、灰色の線は同じ頂点の状態の推移です。</p>
 <p class="concept-explain"><strong>SS0</strong>では頂点1のみがActiveで、頂点2と3はHaltedです。複数の頂点にメッセージを送ることができ、ここでは頂点1が頂点2と3の両方に送信します。</p>
-<p class="concept-explain"><strong>SS1</strong>ではメッセージを受信した頂点2と3がActiveになります。Haltしなかった頂点1も処理を続けます。</p>
-<p class="concept-explain"><strong>SS2</strong>では受信した頂点1と3がActiveになり、Haltしなかった頂点2も処理を続けます。<strong>SS3</strong>では頂点2が受信によって再びActiveになります。</p>
+<p class="concept-explain"><strong>SS1</strong>では受信した頂点2と3がActiveになり、Haltしなかった頂点1も処理を続けます。終了直後は頂点1と3がHalted、頂点2はActiveです。</p>
+<p class="concept-explain"><strong>SS2</strong>では頂点1と3が受信で再活性化し、頂点2も処理を続けます。終了直後は全頂点がHaltedですが、未配送のメッセージが残っているため計算は続き、<strong>SS3</strong>では頂点2が再びActiveになります。</p>
 <p class="concept-explain">図の<strong>H</strong>は<code>voteToHalt()</code>の呼び出しを表します。すべての頂点がHaltedになり、未配送のメッセージもなくなると、計算が終了します。</p>
 </div>
 </div>
@@ -617,7 +666,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 <defs><marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#aab7c0"/></marker>
 <marker id="arrow3-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#155c86"/></marker></defs>
 <g id="edge-layer3"></g><g id="vertex-layer3"></g><g id="token-layer3"></g></svg></div>
-<div class="run-key" aria-label="Pregelの頂点状態"><span><i class="active-dot"></i>Active（活性）</span><span><i class="halted-dot"></i>Halted（停止）</span><span>太枠：現在のコード行を実行した頂点</span></div>
+<div class="run-key" aria-label="Pregelの頂点状態"><span><i class="key-square current"></i>現在の処理</span><span><i class="key-square receive"></i>今回のSSの実行対象</span><span>Active（活性）／Halted（停止）：現在の状態</span><span>青い円：メッセージ</span></div>
 <div id="pregel-analysis" class="analysis-panel" aria-label="Pregel実行の分析"></div>
 </section>
 <section class="operations run-operations" aria-labelledby="pregel-title">
@@ -640,6 +689,28 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 <div id="pregel-code" class="compute-box code-read" aria-label="行番号付きPregelのコードと現在の実行行"></div>
 </div>
 <div id="pregel-status" class="run-note" role="status" aria-live="polite"></div>
+<details class="dfs-model-details pregel-api-details">
+<summary>Computeから利用できるAPIを見る</summary>
+<table class="pregel-api-table">
+<thead><tr><th scope="col">API</th><th scope="col">役割</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>api.getValue()</code></th><td>頂点が現在保持する値を取得</td></tr>
+<tr><th scope="row"><code>api.setValue(v)</code></th><td>頂点の値を更新</td></tr>
+<tr><th scope="row"><code>api.send(to, v)</code></th><td>指定頂点へメッセージを送信予約</td></tr>
+<tr><th scope="row"><code>api.sendToOutNeighbors(v)</code></th><td>すべての出辺の接続先へ送信予約</td></tr>
+<tr><th scope="row"><code>api.sendToInNeighbors(v)</code></th><td>すべての入辺の接続元へ送信予約</td></tr>
+<tr><th scope="row"><code>api.voteToHalt()</code></th><td>現在の頂点を停止</td></tr>
+<tr><th scope="row"><code>api.outNeighbors()</code></th><td>出辺の接続先頂点ID一覧を取得</td></tr>
+<tr><th scope="row"><code>api.inNeighbors()</code></th><td>入辺の接続元頂点ID一覧を取得</td></tr>
+<tr><th scope="row"><code>api.superstep</code></th><td>現在のSuperstep番号</td></tr>
+<tr><th scope="row"><code>api.id</code></th><td>現在の頂点ID</td></tr>
+<tr><th scope="row"><code>api.outDegree</code></th><td>出次数</td></tr>
+<tr><th scope="row"><code>api.inDegree</code></th><td>入次数</td></tr>
+<tr><th scope="row"><code>api.vertexCount</code></th><td>全頂点数</td></tr>
+<tr><th scope="row"><code>api.params</code></th><td>Computeのパラメータ</td></tr>
+</tbody></table>
+<p class="compute-note">無向グラフでは入辺と出辺の接続先は同じです。送信予約したメッセージは次のSSで届きます。</p>
+</details>
 <details class="dfs-model-details pregel-model-details">
 <summary>Pregel実行モデルのコードを見る</summary>
 <p class="compute-note">実行モデルの概念を示す擬似コードです。SS0では全頂点がActiveで、送信したメッセージは次のSuperstepで届きます。実際の⑤は頂点を順に処理する教材用シミュレータです。</p>
@@ -658,13 +729,18 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
       id: vertex.id,
       vertexCount: vertices.length,
       outDegree: vertex.outNeighbors.length,
+      inDegree: vertex.inNeighbors.length,
       params,
       outNeighbors() { return [...vertex.outNeighbors]; },
+      inNeighbors() { return [...vertex.inNeighbors]; },
       getValue() { return vertex.value; },
       setValue(v) { vertex.value = v; },
       send(to, v) { outbox.push({ from: vertex.id, to, value: v }); },
-      sendToNeighbors(v) {
+      sendToOutNeighbors(v) {
         for (const to of vertex.outNeighbors) this.send(to, v);
+      },
+      sendToInNeighbors(v) {
+        for (const to of vertex.inNeighbors) this.send(to, v);
       },
       voteToHalt() { vertex.active = false; }
     };
@@ -677,21 +753,6 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
   inbox = deliver(outbox);
 }</code></pre>
 <p class="compute-note"><code>emptyInbox</code>・<code>deliver</code>などは説明用の処理です。頂点への配送と終了判定は実行モデルが担当します。</p>
-<table class="pregel-api-table"><caption>Computeから利用できるAPI</caption>
-<thead><tr><th scope="col">API</th><th scope="col">役割</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>api.getValue()</code></th><td>頂点が現在保持する値を取得</td></tr>
-<tr><th scope="row"><code>api.setValue(v)</code></th><td>頂点の値を更新</td></tr>
-<tr><th scope="row"><code>api.send(to, v)</code></th><td>指定頂点へメッセージを送信予約</td></tr>
-<tr><th scope="row"><code>api.sendToNeighbors(v)</code></th><td>すべての出辺の接続先へ送信予約</td></tr>
-<tr><th scope="row"><code>api.voteToHalt()</code></th><td>現在の頂点を停止</td></tr>
-<tr><th scope="row"><code>api.outNeighbors()</code></th><td>出辺の接続先一覧を取得</td></tr>
-<tr><th scope="row"><code>api.superstep</code></th><td>現在のSuperstep番号</td></tr>
-<tr><th scope="row"><code>api.id</code></th><td>現在の頂点ID</td></tr>
-<tr><th scope="row"><code>api.outDegree</code></th><td>出次数</td></tr>
-<tr><th scope="row"><code>api.vertexCount</code></th><td>全頂点数</td></tr>
-<tr><th scope="row"><code>api.params</code></th><td>Computeのパラメータ</td></tr>
-</tbody></table>
 </details>
 
 </section></div>
@@ -719,7 +780,7 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
      </defs><g id="edge-layer4"></g><g id="vertex-layer4"></g><g id="token-layer4"></g>
     </svg>
    </div>
-   <div class="run-key"><span><i class="active-dot"></i>Active</span><span><i class="halted-dot"></i>Halted</span><span>太枠：この文の実行頂点</span><span>青い円：メッセージ</span></div>
+   <div class="run-key" aria-label="Pregelの頂点状態"><span><i class="key-square current"></i>現在の処理</span><span><i class="key-square receive"></i>今回のSSの実行対象</span><span>Active（活性）／Halted（停止）：現在の状態</span><span>青い円：メッセージ</span></div>
    <div id="p4-analysis" class="analysis-panel" aria-label="Playground実行の分析"></div>
   </section>
   <section class="operations run-operations" aria-labelledby="p4-title">
@@ -762,6 +823,29 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
    <p id="p4-status" class="run-note" role="status" aria-live="polite">サンプルを選んで「コードを確定」を押してください。</p>
 
    <p class="p4-state" id="p4-storage-status" role="status">名前付きユーザComputeとグラフを、このブラウザに自動保存します。</p>
+<details class="dfs-model-details pregel-api-details">
+<summary>Computeから利用できるAPIを見る</summary>
+<table class="pregel-api-table">
+<thead><tr><th scope="col">API</th><th scope="col">役割</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>api.getValue()</code></th><td>頂点が現在保持する値を取得</td></tr>
+<tr><th scope="row"><code>api.setValue(v)</code></th><td>頂点の値を更新</td></tr>
+<tr><th scope="row"><code>api.send(to, v)</code></th><td>指定頂点へメッセージを送信予約</td></tr>
+<tr><th scope="row"><code>api.sendToOutNeighbors(v)</code></th><td>すべての出辺の接続先へ送信予約</td></tr>
+<tr><th scope="row"><code>api.sendToInNeighbors(v)</code></th><td>すべての入辺の接続元へ送信予約</td></tr>
+<tr><th scope="row"><code>api.voteToHalt()</code></th><td>現在の頂点を停止</td></tr>
+<tr><th scope="row"><code>api.outNeighbors()</code></th><td>出辺の接続先頂点ID一覧を取得</td></tr>
+<tr><th scope="row"><code>api.inNeighbors()</code></th><td>入辺の接続元頂点ID一覧を取得</td></tr>
+<tr><th scope="row"><code>api.superstep</code></th><td>現在のSuperstep番号</td></tr>
+<tr><th scope="row"><code>api.id</code></th><td>現在の頂点ID</td></tr>
+<tr><th scope="row"><code>api.outDegree</code></th><td>出次数</td></tr>
+<tr><th scope="row"><code>api.inDegree</code></th><td>入次数</td></tr>
+<tr><th scope="row"><code>api.vertexCount</code></th><td>全頂点数</td></tr>
+<tr><th scope="row"><code>api.params</code></th><td>Computeのパラメータ</td></tr>
+</tbody></table>
+<p class="compute-note">無向グラフでは入辺と出辺の接続先は同じです。送信予約したメッセージは次のSSで届きます。</p>
+<p class="compute-note">メッセージには有限の数値・文字列・真偽値・有限数値の一次元配列（最大128要素）を指定できます。配列は1件のメッセージとして送信予約時にコピーされます。<code>inputs</code> は受信したメッセージの配列なので、配列メッセージを受信した場合は <code>[[2, 3], [1, 3]]</code> のような配列になります。頂点のvalueは従来どおり有限数値またはInfinityです。</p>
+</details>
 <details class="dfs-model-details pregel-model-details">
 <summary>Pregel実行モデルのコードを見る</summary>
 <p class="compute-note">実行モデルの概念を示す擬似コードです。SS0では全頂点がActiveで、送信したメッセージは次のSuperstepで届きます。実際の⑤は頂点を順に処理する教材用シミュレータです。</p>
@@ -780,13 +864,18 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
       id: vertex.id,
       vertexCount: vertices.length,
       outDegree: vertex.outNeighbors.length,
+      inDegree: vertex.inNeighbors.length,
       params,
       outNeighbors() { return [...vertex.outNeighbors]; },
+      inNeighbors() { return [...vertex.inNeighbors]; },
       getValue() { return vertex.value; },
       setValue(v) { vertex.value = v; },
       send(to, v) { outbox.push({ from: vertex.id, to, value: v }); },
-      sendToNeighbors(v) {
+      sendToOutNeighbors(v) {
         for (const to of vertex.outNeighbors) this.send(to, v);
+      },
+      sendToInNeighbors(v) {
+        for (const to of vertex.inNeighbors) this.send(to, v);
       },
       voteToHalt() { vertex.active = false; }
     };
@@ -799,22 +888,6 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
   inbox = deliver(outbox);
 }</code></pre>
 <p class="compute-note"><code>emptyInbox</code>・<code>deliver</code>などは説明用の処理です。頂点への配送と終了判定は実行モデルが担当します。</p>
-<p class="compute-note">メッセージには有限の数値・文字列・真偽値・有限数値の一次元配列（最大128要素）を指定できます。配列は1件のメッセージとして送信予約時にコピーされます。<code>inputs</code> は受信したメッセージの配列なので、配列メッセージを受信した場合は <code>[[2, 3], [1, 3]]</code> のような配列になります。頂点のvalueは従来どおり有限数値またはInfinityです。</p>
-<table class="pregel-api-table"><caption>Computeから利用できるAPI</caption>
-<thead><tr><th scope="col">API</th><th scope="col">役割</th></tr></thead>
-<tbody>
-<tr><th scope="row"><code>api.getValue()</code></th><td>頂点が現在保持する値を取得</td></tr>
-<tr><th scope="row"><code>api.setValue(v)</code></th><td>頂点の値を更新</td></tr>
-<tr><th scope="row"><code>api.send(to, v)</code></th><td>指定頂点へメッセージを送信予約</td></tr>
-<tr><th scope="row"><code>api.sendToNeighbors(v)</code></th><td>すべての出辺の接続先へ送信予約</td></tr>
-<tr><th scope="row"><code>api.voteToHalt()</code></th><td>現在の頂点を停止</td></tr>
-<tr><th scope="row"><code>api.outNeighbors()</code></th><td>出辺の接続先一覧を取得</td></tr>
-<tr><th scope="row"><code>api.superstep</code></th><td>現在のSuperstep番号</td></tr>
-<tr><th scope="row"><code>api.id</code></th><td>現在の頂点ID</td></tr>
-<tr><th scope="row"><code>api.outDegree</code></th><td>出次数</td></tr>
-<tr><th scope="row"><code>api.vertexCount</code></th><td>全頂点数</td></tr>
-<tr><th scope="row"><code>api.params</code></th><td>Computeのパラメータ</td></tr>
-</tbody></table>
 </details>
   </section>
  </div>
@@ -834,7 +907,7 @@ for (let ss = 0; ss &lt; MAX_SUPERSTEPS; ss++) {
  <section aria-labelledby="challenge-triangle">
   <h3 id="challenge-triangle">課題3　三角形の検出</h3>
   <p>無向グラフで、自分の隣接頂点のうち、互いにも隣接している2頂点が存在するか調べるComputeを書いてください。3頂点すべてが互いに接続する三角形に所属する頂点を検出します。</p>
-  <dl><dt>初期value</dt><dd>すべての頂点を0にする。</dd><dt>目標</dt><dd>三角形に1つ以上所属する頂点は1、それ以外は0。三角形の個数を数える必要はありません。</dd><dt>ヒント</dt><dd><code>api.outNeighbors()</code> で隣接頂点のID一覧を取得できます。隣接頂点同士でこの情報を交換してみましょう。<code>api.sendToNeighbors(api.outNeighbors())</code> のように数値配列をそのまま送ることができます。自分の隣接頂点一覧と、ある隣接頂点から届いた隣接頂点一覧の両方に含まれる頂点を探してください。例えば、自分Aの隣接頂点がB・Cで、Bから届いた一覧がA・Cなら、A―B・A―C・B―Cの3辺が存在します。配列に値が含まれるかは <code>配列.includes(値)</code> で確認できます。</dd><dt>試してみよう</dt><dd>1―2、2―3、3―1、3―4のグラフでは1・2・3だけが三角形に所属します。三角形のないグラフや孤立頂点も試しましょう。</dd></dl>
+  <dl><dt>初期value</dt><dd>すべての頂点を0にする。</dd><dt>目標</dt><dd>三角形に1つ以上所属する頂点は1、それ以外は0。三角形の個数を数える必要はありません。</dd><dt>ヒント</dt><dd><code>api.outNeighbors()</code> で隣接頂点のID一覧を取得できます。隣接頂点同士でこの情報を交換してみましょう。<code>api.sendToOutNeighbors(api.outNeighbors())</code> のように数値配列をそのまま送ることができます。自分の隣接頂点一覧と、ある隣接頂点から届いた隣接頂点一覧の両方に含まれる頂点を探してください。例えば、自分Aの隣接頂点がB・Cで、Bから届いた一覧がA・Cなら、A―B・A―C・B―Cの3辺が存在します。配列に値が含まれるかは <code>配列.includes(値)</code> で確認できます。</dd><dt>試してみよう</dt><dd>1―2、2―3、3―1、3―4のグラフでは1・2・3だけが三角形に所属します。三角形のないグラフや孤立頂点も試しましょう。</dd></dl>
  </section>
  <p id="challenge-answer-note" class="compute-note" hidden>解答例モード：①の組み込みグラフと⑤の組み込みComputeから、同じ課題名の定義をそれぞれ選択してください。通常の教材とは別に保存します。</p>
 </details>
@@ -946,6 +1019,7 @@ function view(n,ids){return ids.map(id=>record(n[id]));}
 function runSimulation(body,rawGraph,rawParams,trustedCompute){
  const graph=validateGraph(rawGraph),IDS=graph.vertices,compute=trustedCompute||compile(body),frames=[];
  const NEIGHBORS=entriesObject(IDS.map(id=>[id,graph.edges.filter(e=>e[0]===id).map(e=>e[1]).sort((a,b)=>a-b)]));
+ const IN_NEIGHBORS=entriesObject(IDS.map(id=>[id,graph.edges.filter(e=>e[1]===id).map(e=>e[0]).sort((a,b)=>a-b)]));
  const params=Object.freeze(rawParams&&typeof rawParams==="object"&&!Array.isArray(rawParams)?{...rawParams}:{});
  const nodes=entriesObject(IDS.map(id=>{
   const value=Number(graph.values[id-1]);
@@ -971,8 +1045,10 @@ function runSimulation(body,rawGraph,rawParams,trustedCompute){
    const api={
     superstep:ss,id,vertexCount:IDS.length,
     outDegree:NEIGHBORS[id].length,
+    inDegree:IN_NEIGHBORS[id].length,
     params,
     outNeighbors(){return NEIGHBORS[id].slice();},
+    inNeighbors(){return IN_NEIGHBORS[id].slice();},
     getValue(){return n.value;},
      setValue(x){if(typeof x!=="number"||!Number.isFinite(x)&&x!==Infinity)throw Error("setValue は有限の数値またはInfinityを指定");n.value=x;},
     send(to,x){
@@ -981,7 +1057,8 @@ function runSimulation(body,rawGraph,rawParams,trustedCompute){
      const value=copyMessageValue(x);
      n.output.push({to,value});outbox.push({from:id,to,value});
     },
-    sendToNeighbors(x){for(const to of NEIGHBORS[id])this.send(to,x);},
+    sendToOutNeighbors(x){for(const to of NEIGHBORS[id])this.send(to,x);},
+    sendToInNeighbors(x){for(const to of IN_NEIGHBORS[id])this.send(to,x);},
     voteToHalt(){n.active=false;}
    };
     const __trace=(line,candidate)=>({line,candidate});
@@ -1023,28 +1100,28 @@ function runSimulation(body,rawGraph,rawParams,trustedCompute){
  return{frames,error:"Superstep上限に到達"};
 }
 function trustedBuiltin(body){
-if(body==="candidate = Math.min(...inputs);\nif (api.getValue() == -1) {\n  api.setValue(0);\n  api.sendToNeighbors(1);\n} else if (candidate < api.getValue()) {\n  api.setValue(candidate);\n  api.sendToNeighbors(api.getValue() + 1);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
+if(body==="candidate = Math.min(...inputs);\nif (api.getValue() == -1) {\n  api.setValue(0);\n  api.sendToOutNeighbors(1);\n} else if (candidate < api.getValue()) {\n  api.setValue(candidate);\n  api.sendToOutNeighbors(api.getValue() + 1);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
 let candidate; const __observe=()=>candidate; yield __trace(1,candidate);
 candidate = Math.min(...inputs); yield __trace(2,__observe());
 if (yield* __cond((api.getValue() == -1),3,__observe())) {
   api.setValue(0); yield __trace(4,__observe());
-  api.sendToNeighbors(1); yield __trace(5,__observe());
+  api.sendToOutNeighbors(1); yield __trace(5,__observe());
 } else if (yield* __cond((candidate < api.getValue()),6,__observe())) {
   api.setValue(candidate); yield __trace(7,__observe());
-  api.sendToNeighbors(api.getValue() + 1); yield __trace(8,__observe());
+  api.sendToOutNeighbors(api.getValue() + 1); yield __trace(8,__observe());
 }
 api.voteToHalt(); yield __trace(10,__observe());
 };
-if(body==="candidate = Math.max(api.getValue(), ...inputs);\nif (api.superstep === 0 || candidate > api.getValue()) {\n  api.setValue(candidate);\n  api.sendToNeighbors(api.getValue());\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
+if(body==="candidate = Math.max(api.getValue(), ...inputs);\nif (api.superstep === 0 || candidate > api.getValue()) {\n  api.setValue(candidate);\n  api.sendToOutNeighbors(api.getValue());\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
 let candidate; const __observe=()=>candidate; yield __trace(1,candidate);
 candidate = Math.max(api.getValue(), ...inputs); yield __trace(2,__observe());
 if (yield* __cond((api.superstep === 0 || candidate > api.getValue()),3,__observe())) {
   api.setValue(candidate); yield __trace(4,__observe());
-  api.sendToNeighbors(api.getValue()); yield __trace(5,__observe());
+  api.sendToOutNeighbors(api.getValue()); yield __trace(5,__observe());
 }
 api.voteToHalt(); yield __trace(7,__observe());
 };
-if(body==="if (api.superstep > 0) {\n  candidate = (1 - 0.85) / api.vertexCount;\n  for (const received of inputs) {\n    candidate += 0.85 * received;\n  }\n  api.setValue(candidate);\n}\nif (api.superstep < 6 && api.outDegree > 0) {\n  api.sendToNeighbors(api.getValue() / api.outDegree);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
+if(body==="if (api.superstep > 0) {\n  candidate = (1 - 0.85) / api.vertexCount;\n  for (const received of inputs) {\n    candidate += 0.85 * received;\n  }\n  api.setValue(candidate);\n}\nif (api.superstep < 6 && api.outDegree > 0) {\n  api.sendToOutNeighbors(api.getValue() / api.outDegree);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
 let candidate; const __observe=()=>candidate; yield __trace(1,candidate);
 if (yield* __cond((api.superstep > 0),2,__observe())) {
   candidate = (1 - 0.85) / api.vertexCount; yield __trace(3,__observe());
@@ -1054,24 +1131,24 @@ if (yield* __cond((api.superstep > 0),2,__observe())) {
   api.setValue(candidate); yield __trace(7,__observe());
 }
 if (yield* __cond((api.superstep < 6 && api.outDegree > 0),9,__observe())) {
-  api.sendToNeighbors(api.getValue() / api.outDegree); yield __trace(10,__observe());
+  api.sendToOutNeighbors(api.getValue() / api.outDegree); yield __trace(10,__observe());
 }
 api.voteToHalt(); yield __trace(12,__observe());
 };
-if(body==="candidate = api.getValue();\nif (candidate === 2 && inputs.includes(1)) {\n  api.setValue(3);\n} else if (candidate === 0 && inputs.includes(1)) {\n  api.setValue(1);\n  api.sendToNeighbors(1);\n} else if (api.superstep === 0 && candidate === 1) {\n  api.sendToNeighbors(1);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
+if(body==="candidate = api.getValue();\nif (candidate === 2 && inputs.includes(1)) {\n  api.setValue(3);\n} else if (candidate === 0 && inputs.includes(1)) {\n  api.setValue(1);\n  api.sendToOutNeighbors(1);\n} else if (api.superstep === 0 && candidate === 1) {\n  api.sendToOutNeighbors(1);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
 let candidate; const __observe=()=>candidate; yield __trace(1,candidate);
 candidate = api.getValue(); yield __trace(2,__observe());
 if (yield* __cond((candidate === 2 && inputs.includes(1)),3,__observe())) {
   api.setValue(3); yield __trace(4,__observe());
 } else if (yield* __cond((candidate === 0 && inputs.includes(1)),5,__observe())) {
   api.setValue(1); yield __trace(6,__observe());
-  api.sendToNeighbors(1); yield __trace(7,__observe());
+  api.sendToOutNeighbors(1); yield __trace(7,__observe());
 } else if (yield* __cond((api.superstep === 0 && candidate === 1),8,__observe())) {
-  api.sendToNeighbors(1); yield __trace(9,__observe());
+  api.sendToOutNeighbors(1); yield __trace(9,__observe());
 }
 api.voteToHalt(); yield __trace(11,__observe());
 };
-if(body==="candidate = api.getValue();\nfor (const received of inputs) {\n  candidate = candidate | received;\n}\nif ((api.superstep === 0 && candidate > 0) || candidate !== api.getValue()) {\n  api.setValue(candidate);\n  api.sendToNeighbors(api.getValue());\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
+if(body==="candidate = api.getValue();\nfor (const received of inputs) {\n  candidate = candidate | received;\n}\nif ((api.superstep === 0 && candidate > 0) || candidate !== api.getValue()) {\n  api.setValue(candidate);\n  api.sendToOutNeighbors(api.getValue());\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
 let candidate; const __observe=()=>candidate; yield __trace(1,candidate);
 candidate = api.getValue(); yield __trace(2,__observe());
 for (const received of inputs) {
@@ -1079,15 +1156,15 @@ for (const received of inputs) {
 }
 if (yield* __cond(((api.superstep === 0 && candidate > 0) || candidate !== api.getValue()),6,__observe())) {
   api.setValue(candidate); yield __trace(7,__observe());
-  api.sendToNeighbors(api.getValue()); yield __trace(8,__observe());
+  api.sendToOutNeighbors(api.getValue()); yield __trace(8,__observe());
 }
 api.voteToHalt(); yield __trace(10,__observe());
 };
-if(body==="const myNeighbors = api.outNeighbors();\nif (api.superstep === 0) {\n  api.sendToNeighbors(myNeighbors);\n} else {\n  candidate = 0;\n  for (const receivedNeighbors of inputs) {\n    for (const neighbor of myNeighbors) {\n      if (receivedNeighbors.includes(neighbor)) {\n        candidate = 1;\n      }\n    }\n  }\n  api.setValue(candidate);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
+if(body==="const myNeighbors = api.outNeighbors();\nif (api.superstep === 0) {\n  api.sendToOutNeighbors(myNeighbors);\n} else {\n  candidate = 0;\n  for (const receivedNeighbors of inputs) {\n    for (const neighbor of myNeighbors) {\n      if (receivedNeighbors.includes(neighbor)) {\n        candidate = 1;\n      }\n    }\n  }\n  api.setValue(candidate);\n}\napi.voteToHalt();")return function* compute(inputs,api,__trace,__cond){
 let candidate; const __observe=()=>candidate; yield __trace(1,candidate);
 const myNeighbors = api.outNeighbors(); yield __trace(2,__observe());
 if (yield* __cond((api.superstep === 0),3,__observe())) {
-  api.sendToNeighbors(myNeighbors); yield __trace(4,__observe());
+  api.sendToOutNeighbors(myNeighbors); yield __trace(4,__observe());
 } else {
   candidate = 0; yield __trace(6,__observe());
   for (const receivedNeighbors of inputs) {
@@ -1656,13 +1733,38 @@ function drawRunCardFrame(parent,bx,by,rect,id,{fill,stroke,focused=false,path=f
  parent.appendChild(element("line",{x1:bx+d.padding,x2:bx+rect.width-d.padding,
   y1:by+d.dividerY,y2:by+d.dividerY,stroke:dark?"#9ac2dc":"#d2dae0","stroke-width":1}));
 }
+function pregelRunHighlight(history,index){
+ const frame=history[index];
+ const current=new Set(frame&&(frame.phase==="call"||frame.phase==="line")?frame.focus:[]);
+ const participants=new Set();
+ if(!frame||frame.phase==="invalid")return {current,participants};
+ const ss=frame.ss??frame.superstep;
+ for(let i=index;i>=0;i--){
+  const item=history[i];
+  if((item.ss??item.superstep)!==ss)break;
+  if(item.phase==="call"){
+   for(const id of item.focus)participants.add(id);
+   break;
+  }
+ }
+ return {current,participants};
+}
+function drawPregelRunCardFrame(bx,by,rect,id,node,highlight){
+ const hot=highlight.current.has(id),participated=highlight.participants.has(id);
+ const group=element("g",{"data-node-id":id,"data-node-state":node.active?"active":"halted",
+  "data-code-focus":String(hot),"data-ss-participant":String(participated),role:"presentation",
+  class:"run-card pregel-run-card"+(hot?" run-card-current":"")});
+ drawRunCardFrame(group,bx,by,rect,id,{fill:hot?"#155c86":"#fff",stroke:participated?"#155c86":"#c4cdd3",
+  focused:participated,dark:hot,status:node.active?"Active":"Halted"});
+ return group;
+}
 function formatRunOutputs(outputs,format=distanceText){return "["+outputs.map(m=>m.to+":"+format(m.value)).join(", ")+"]";}
 function drawRunCardRows(parent,bx,by,rect,rows,before=null){
  const d=RUN_CARD_GEOMETRY;
  rows.forEach(([label,value],i)=>{
   const y=by+d.rowY+i*d.rowPitch+(i===3?5:0),changed=before!=null&&before[i]!==value;
   if(i===3)parent.appendChild(element("line",{x1:bx+d.padding,x2:bx+rect.width-d.padding,y1:y-16,y2:y-16,stroke:"#d2dae0","stroke-width":1}));
-  if(changed)parent.appendChild(element("rect",{x:bx+d.valueX-3,y:y-14,width:rect.width-d.valueX+3-d.padding,height:18,rx:2,fill:"#e5edf2"}));
+  if(changed)parent.appendChild(element("rect",{x:bx+d.valueX-3,y:y-14,width:rect.width-d.valueX+3-d.padding,height:18,rx:2,fill:"#e5edf2",class:"run-row-change"}));
   svgText(parent,bx+9,y,label,{class:"run-row-label"});
   svgText(parent,bx+d.valueX,y,pregelCardValueText(value,rect.width-d.valueX-d.padding,measureCardText),
    {class:"run-row-value"+(changed?" updated":"")});
@@ -1703,7 +1805,7 @@ function nodePaint(state){
 }
 function runSegment(g,mode,p,a,b,rect=EXEC_CARD){
  const u=p.get(a),v=p.get(b),dx=v.x-u.x,dy=v.y-u.y,len=Math.hypot(dx,dy);
- const offset=mode==="directed"&&g.edges.some(e=>e[0]===b&&e[1]===a)?9:0;
+ const offset=mode==="directed"&&g.edges.some(e=>e[0]===a&&e[1]===b)&&g.edges.some(e=>e[0]===b&&e[1]===a)?9:0;
  const ox=-dy/len*offset,oy=dx/len*offset;
  const u0=borderPoint(u,v,rect),v0=borderPoint(v,u,rect);
  const from={x:u0.x+ox,y:u0.y+oy},to={x:v0.x+ox,y:v0.y+oy};
@@ -1725,6 +1827,7 @@ function drawExecution(stage){
  }
  const sent=stage===3&&((f&&f.phase)==="line"&&((f&&f.line)===6||(f&&f.line)===9)||(f&&f.phase)==="delivery")?f.sent:[];
  const highlightedEdges=new Set(sent.map(m=>m.from+":"+m.to));
+ const pregelHighlight=stage===3?pregelRunHighlight(pregelHistory,pregelIndex):null;
  const drawn=new Set();
  for(const [a,b] of graph.edges){
   const key=displayedEdgeKey(a,b,graphMode),direct=a+":"+b,reverse=b+":"+a;
@@ -1752,11 +1855,7 @@ function drawExecution(stage){
   const at=p.get(id),bx=at.x-rect.width/2,by=at.y-rect.height/2;
   if(stage===3){
    const node=(f&&f.states||[]).find(x=>x.id===id)||{id,active:false,input:[],value:Infinity,output:[]};
-   const hot=((f&&f.focus)||[]).includes(id),color=node.active?"#eef3f6":"#f4f6f7";
-   const grp=element("g",{"data-node-id":id,"data-node-state":node.active?"active":"halted",
-    "data-code-focus":String(hot),role:"presentation",class:"run-card"});
-   drawRunCardFrame(grp,bx,by,rect,id,{fill:color,stroke:hot?"#155c86":node.active?"#9bb8ca":"#c4cdd3",focused:hot,
-     status:node.active?"Active":"Halted",dot:node.active?"#155c86":"#aab7c0"});
+   const grp=drawPregelRunCardFrame(bx,by,rect,id,node,pregelHighlight);
     const input=node.input.length?"["+node.input.join(",")+"]":"[]";
    const outputs=formatRunOutputs(node.output);
    const rows=[["inputs",input],["value",distanceText(node.value)],["outputs",outputs],["candidate",node.candidate==null?"—":distanceText(node.candidate)]];
@@ -1914,10 +2013,8 @@ function playback(stage,animate=false){
   $("dfs-prev-vertex").disabled=index===0||motion!==null;
  }
  if(stage===3){
-  const current=pregelHistory[pregelIndex],ss=(current&&current.superstep);
-  const nextSS=pregelHistory.some((f,i)=>i>pregelIndex&&f.phase==="call"&&(ss===null||f.superstep>ss));
-  $("pregel-next-ss").disabled=!nextSS&&pregelIndex>=pregelHistory.length-1;
-  $("pregel-prev-ss").disabled=pregelIndex===0;
+  $("pregel-next-ss").disabled=motion!==null||pregelIndex>=pregelHistory.length-1;
+  $("pregel-prev-ss").disabled=motion!==null||pregelIndex===0;
  }
  $(prefix+"-reset").disabled=startVertex===null||index===0||motion!==null;
  if(startVertex===null){for(const suffix of ["reset","prev","next","finish","play",...(stage===2?["prev-vertex","next-vertex"]:["prev-ss","next-ss"])])$(prefix+"-"+suffix).disabled=true;}
@@ -1942,10 +2039,10 @@ const PREGEL_CODE=[
   "  candidate = Math.min(...inputs);",
  "  if (api.getValue() == -1) {",
  "    api.setValue(0);",
- "    api.sendToNeighbors(1);",
+ "    api.sendToOutNeighbors(1);",
  "  } else if (candidate < api.getValue()) {",
  "    api.setValue(candidate);",
- "    api.sendToNeighbors(api.getValue() + 1);",
+ "    api.sendToOutNeighbors(api.getValue() + 1);",
  "  }",
  "  api.voteToHalt();",
  "}"
@@ -2139,7 +2236,7 @@ const COMPUTE_HELP={
    "parts": [
     [
      6,
-     "api.sendToNeighbors(1);"
+     "api.sendToOutNeighbors(1);"
     ]
    ]
   },
@@ -2172,7 +2269,7 @@ const COMPUTE_HELP={
    "parts": [
     [
      9,
-     "api.sendToNeighbors(api.getValue() + 1);"
+     "api.sendToOutNeighbors(api.getValue() + 1);"
     ]
    ]
   },
@@ -2192,7 +2289,7 @@ const COMPUTE_HELP={
 // Reuse fixed header help for the Playground's editable Compute.
 COMPUTE_HELP[4]=COMPUTE_HELP[3].filter(group=>["compute","inputs","api","candidate"].includes(group.id)).map(group=>{
  if(group.id==="inputs")return {...group,description:"前のSuperstepで送られたメッセージの配列です。SS0ではinputsは空です。配列メッセージも1件の要素として受け取ります。"};
- if(group.id==="api")return {...group,description:"Pregel実行モデルが提供する機能群です。頂点の値の取得・更新、メッセージの送信予約、Haltedへの移行などに使います。利用できるAPIの一覧は実行モデルの説明にあります。"};
+ if(group.id==="api")return {...group,description:"Pregel実行モデルが提供する機能群です。頂点の値の取得・更新、メッセージの送信予約、Haltedへの移行などに使います。利用できるAPIの一覧は「Computeから利用できるAPIを見る」にあります。"};
  if(group.id==="candidate")return {...group,description:"更新候補などの途中計算の値を頂点カードに表示するための教材用ローカル変数です。Pregel固有の変数ではありません。Computeを呼び出すたびに初期化され、値を代入するまでは「—」と表示します。 宣言は固定されています。本文ではcandidate = ...; と自由に代入できます。他のローカル変数も宣言できますが、頂点カードには表示されません。"};
  return group;
 });
@@ -2716,31 +2813,35 @@ function moveTo(stage,target){
   else scheduleAuto(stage);
  }
 }
+function isSuperstepEnd(history,index){
+ const f=history[index],next=history[index+1];
+ return Boolean(f&&(f.phase==="done"||f.phase==="barrier"&&(!next||next.phase!=="done")));
+}
+function nextSuperstepEnd(history,index){
+ const next=history.findIndex((f,i)=>i>index&&isSuperstepEnd(history,i));
+ return next>=0?next:Math.max(index,history.length-1);
+}
+function previousSuperstepEnd(history,index){
+ for(let i=index-1;i>0;i--)if(isSuperstepEnd(history,i))return i;
+ return 0;
+}
 function nextPregelSuperstep(){
  pause();
- const current=pregelHistory[pregelIndex],ss=(current&&current.superstep);
- const next=pregelHistory.findIndex((f,i)=>i>pregelIndex&&f.phase==="call"&&(ss===null||f.superstep>ss));
- if(next<0){moveTo(3,pregelHistory.length-1);return;}
- const delivery=pregelHistory.findIndex((f,i)=>i>pregelIndex&&f.phase==="delivery"&&f.superstep===ss);
+ const target=nextSuperstepEnd(pregelHistory,pregelIndex);
+ if(target===pregelIndex)return;
+ const delivery=pregelHistory.findIndex((f,i)=>i>pregelIndex&&i<target&&f.phase==="delivery");
  if(delivery>=0){
-  // Show senders as Halted before moving their output messages.
+  // Animate the previous SS's pending messages before showing the next Compute completion.
   pregelIndex=delivery-1;renderPregel();
   const plan=travelPlan(3,delivery);
-  if(plan.length){animateTravel(3,next,plan);return;}
+  if(plan.length){animateTravel(3,target,plan);return;}
  }
- moveTo(3,next);
+ moveTo(3,target);
 }
 function previousPregelSuperstep(){
  pause();
- const current=pregelHistory[pregelIndex];
- if(!current||pregelIndex===0)return;
- // Move to the previous Superstep, not the start of the current one.
- let previous=-1;
- for(let i=0;i<pregelIndex;i++){
-  const f=pregelHistory[i];
-  if(f.phase==="call"&&(current.superstep===null||f.superstep<current.superstep))previous=i;
- }
- moveTo(3,previous>=0?previous:0);
+ if(pregelIndex===0)return;
+ moveTo(3,previousSuperstepEnd(pregelHistory,pregelIndex));
 }
 function changeFrame(stage,delta){
  pause();const current=stage===2?frameIndex:pregelIndex;moveTo(stage,current+delta);
@@ -2781,7 +2882,7 @@ function graphChanged(){
      "candidate = Math.max(api.getValue(), ...inputs);",
      "if (api.superstep === 0 || candidate > api.getValue()) {",
      "  api.setValue(candidate);",
-     "  api.sendToNeighbors(api.getValue());","}",
+     "  api.sendToOutNeighbors(api.getValue());","}",
      "api.voteToHalt();"
     ].join("\n"),params:{}
   },
@@ -2795,7 +2896,7 @@ function graphChanged(){
     "    candidate += 0.85 * received;","  }",
     "  api.setValue(candidate);","}",
     "if (api.superstep < 6 && api.outDegree > 0) {",
-    "  api.sendToNeighbors(api.getValue() / api.outDegree);","}",
+    "  api.sendToOutNeighbors(api.getValue() / api.outDegree);","}",
     "api.voteToHalt();"
    ].join("\n"),params:{iterations:6,damping:0.85}
   }
@@ -2870,7 +2971,7 @@ const ANSWER_SCENARIOS={
    ]
   },
   "initializer": "return id === 1 ? 1 : id === 6 ? 2 : 0;",
-  "compute": "candidate = api.getValue();\nif (candidate === 2 && inputs.includes(1)) {\n  api.setValue(3);\n} else if (candidate === 0 && inputs.includes(1)) {\n  api.setValue(1);\n  api.sendToNeighbors(1);\n} else if (api.superstep === 0 && candidate === 1) {\n  api.sendToNeighbors(1);\n}\napi.voteToHalt();",
+  "compute": "candidate = api.getValue();\nif (candidate === 2 && inputs.includes(1)) {\n  api.setValue(3);\n} else if (candidate === 0 && inputs.includes(1)) {\n  api.setValue(1);\n  api.sendToOutNeighbors(1);\n} else if (api.superstep === 0 && candidate === 1) {\n  api.sendToOutNeighbors(1);\n}\napi.voteToHalt();",
   "params": {}
  },
  "CommonReachability": {
@@ -2940,7 +3041,7 @@ const ANSWER_SCENARIOS={
    ]
   },
   "initializer": "return id === 1 ? 1 : id === 2 ? 2 : 0;",
-  "compute": "candidate = api.getValue();\nfor (const received of inputs) {\n  candidate = candidate | received;\n}\nif ((api.superstep === 0 && candidate > 0) || candidate !== api.getValue()) {\n  api.setValue(candidate);\n  api.sendToNeighbors(api.getValue());\n}\napi.voteToHalt();",
+  "compute": "candidate = api.getValue();\nfor (const received of inputs) {\n  candidate = candidate | received;\n}\nif ((api.superstep === 0 && candidate > 0) || candidate !== api.getValue()) {\n  api.setValue(candidate);\n  api.sendToOutNeighbors(api.getValue());\n}\napi.voteToHalt();",
   "params": {}
  },
  "Triangle": {
@@ -3028,7 +3129,7 @@ const ANSWER_SCENARIOS={
    ]
   },
   "initializer": "return 0;",
-  "compute": "const myNeighbors = api.outNeighbors();\nif (api.superstep === 0) {\n  api.sendToNeighbors(myNeighbors);\n} else {\n  candidate = 0;\n  for (const receivedNeighbors of inputs) {\n    for (const neighbor of myNeighbors) {\n      if (receivedNeighbors.includes(neighbor)) {\n        candidate = 1;\n      }\n    }\n  }\n  api.setValue(candidate);\n}\napi.voteToHalt();",
+  "compute": "const myNeighbors = api.outNeighbors();\nif (api.superstep === 0) {\n  api.sendToOutNeighbors(myNeighbors);\n} else {\n  candidate = 0;\n  for (const receivedNeighbors of inputs) {\n    for (const neighbor of myNeighbors) {\n      if (receivedNeighbors.includes(neighbor)) {\n        candidate = 1;\n      }\n    }\n  }\n  api.setValue(candidate);\n}\napi.voteToHalt();",
   "params": {}
  }
 };
@@ -3234,7 +3335,7 @@ function storage4(){
 const stateStorage=storage4();
 stage4.storageAvailable=Boolean(stateStorage);
 function captureWorkspace(){
- return{schema:6,main:{graph:clone(graph)},
+ return{schema:7,main:{graph:clone(graph)},
   playground:{selectedId:stage4.selectedDefinitionId,graph:clone(graph),mode:graphMode,
    scenario:stage4.baseScenario,code:stage4.code,initializer:stage4.initializer,
    params:{...stage4.params}},
@@ -3283,6 +3384,11 @@ function migrateLegacyCompute4(body){
 }
 function migrateCandidate4(body){
  return body.replace(/^(?:const|let|var)[ \t]+candidate[ \t]*=[ \t]*([^;\n]+);[ \t]*$/gm,"candidate = $1;").replace(/^(?:let|var)[ \t]+candidate[ \t]*;[ \t]*$/gm,"candidate = undefined;");
+}
+function migrateNeighborAPI4(body){
+ // Replace ordinary API property accesses, but leave unrelated strings and comments intact.
+ return body.replace(/(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`)|(\bapi\s*\.\s*)sendToNeighbors\b|(\bapi\s*\[\s*)(["'])sendToNeighbors\3(\s*\])/g,
+  (match,dot,bracket,quote,close)=>dot?dot+"sendToOutNeighbors":bracket?bracket+quote+"sendToOutNeighbors"+quote+close:match);
 }
 function verifiedUserDefinition4(raw){
  if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error("ユーザComputeの形式が不正です");
@@ -3447,13 +3553,11 @@ function drawStage4(){
    ...runEdgeStyle(hot,false,directed?"url(#"+(hot?"arrow4-active":"arrow4")+")":"none")}));
  }
  const states=new Map(((f&&f.states)||[]).map(node=>[node.id,node]));
+ const pregelHighlight=pregelRunHighlight(stage4.frames,stage4.position);
  for(const id of stage4.graph.vertices){
   const n=states.get(id)||{id,active:true,input:[],value:initialValue(graph,id),output:[],candidate:null};
-  const pt=p.get(id),bx=pt.x-rect.width/2,by=pt.y-rect.height/2,focus=((f&&f.focus)||[]).includes(id);
-  const g=element("g",{"data-node-id":id,"data-node-state":n.active?"active":"halted",
-   "data-code-focus":String(focus),role:"presentation"});
-  drawRunCardFrame(g,bx,by,rect,id,{fill:n.active?"#eef3f6":"#f4f6f7",stroke:focus?"#155c86":n.active?"#9bb8ca":"#c4cdd3",focused:focus,
-    status:n.active?"Active":"Halted",dot:n.active?"#155c86":"#aab7c0"});
+  const pt=p.get(id),bx=pt.x-rect.width/2,by=pt.y-rect.height/2;
+  const g=drawPregelRunCardFrame(bx,by,rect,id,n,pregelHighlight);
    const values=[
    ["inputs",formatValue4(n.input)],["value",formatValue4(n.value)],
    ["outputs",formatRunOutputs(n.output,formatValue4)],
@@ -3590,21 +3694,17 @@ function renderStage4ButtonsOnly(){
 }
 function nextStage4SS(){
  if(!stage4.ready||stage4.animating)return;
- const f=stage4.frames[stage4.position],ss=f.ss;
- const next=stage4.frames.findIndex((frame,i)=>i>stage4.position&&frame.phase==="call"&&frame.ss>ss);
- if(next<0){jumpStage4(stage4.frames.length-1,false);return;}
- const deliver=stage4.frames.findIndex((frame,i)=>i>stage4.position&&frame.phase==="delivery"&&frame.ss===ss);
- if(deliver>=0){
+ const history=stage4.frames,target=nextSuperstepEnd(history,stage4.position);
+ if(target===stage4.position)return;
+ const deliver=history.findIndex((frame,i)=>i>stage4.position&&i<target&&frame.phase==="delivery");
+ if(deliver>=0&&history[deliver].flows.length){
   stage4.position=deliver-1;renderStage4();
-  animateStage4(stage4.frames[deliver].flows,next);
- }else jumpStage4(next,false);
+  animateStage4(history[deliver].flows,target);
+ }else jumpStage4(target,false);
 }
 function previousStage4SS(){
  if(!stage4.ready||stage4.animating||stage4.position===0)return;
- const ss=stage4.frames[stage4.position].ss;
- let target=0;
- for(let i=0;i<stage4.position;i++)if(stage4.frames[i].phase==="call"&&stage4.frames[i].ss<ss)target=i;
- jumpStage4(target,false);
+ jumpStage4(previousSuperstepEnd(stage4.frames,stage4.position),false);
 }
 function startStage4Auto(){
  if(stage4.autoTimer!==null){clearTimeout(stage4.autoTimer);stage4.autoTimer=null;renderStage4();return;}
@@ -3695,7 +3795,7 @@ function applyStage4(){
 }
 
 function validateWorkspace4(data){
- if(!data||![1,2,3,4,5,6].includes(data.schema)||!data.main||!data.playground)throw Error("対応していない保存形式です");
+ if(!data||![1,2,3,4,5,6,7].includes(data.schema)||!data.main||!data.playground)throw Error("対応していない保存形式です");
  validate(data.main.graph);
  if(data.schema<4&&data.main.start!==null&&!data.main.graph.vertices.includes(data.main.start))throw Error("始点が存在しません");
  if(data.schema>=4&&!Array.isArray(data.main.graph.values))throw Error("初期valueがありません");
@@ -3708,6 +3808,7 @@ function validateWorkspace4(data){
   const defs=data.userDefinitions.map(verifiedUserDefinition4),ids=new Set(defs.map(d=>d.id));
   if(data.schema<5)for(const d of defs)d.code=migrateLegacyCompute4(d.code);
   if(data.schema<6)for(const d of defs)d.code=migrateCandidate4(d.code);
+  if(data.schema<7)for(const d of defs)d.code=migrateNeighborAPI4(d.code);
   if(ids.size!==defs.length)throw Error("ユーザCompute IDが重複しています");
   if(typeof p.selectedId!=="string"||
    !(isBuiltinDefinition4(p.selectedId)||p.selectedId.startsWith("user:")&&ids.has(p.selectedId.slice(5))))
@@ -3750,10 +3851,10 @@ function initializeStage4(saved){
    }else{
     // Legacy schema 1: create a user Compute only if code (not graph) changed.
     const base=p.scenario,sc=P4_SCENARIOS[base];
-    if(p.code===sc.compute&&p.initializer===sc.initializer)loadStage4Scenario(base,false);
+    if(migrateNeighborAPI4(p.code)===sc.compute&&p.initializer===sc.initializer)loadStage4Scenario(base,false);
     else{
      stage4.baseScenario=base;stage4.selectedDefinitionId=base;
-     stage4.code=migrateCandidate4(migrateLegacyCompute4(p.code));stage4.initializer=p.initializer;stage4.params={...sc.params};
+     stage4.code=migrateNeighborAPI4(migrateCandidate4(migrateLegacyCompute4(p.code)));stage4.initializer=p.initializer;stage4.params={...sc.params};
      createUserDefinition4();
      $("p4-code-input").value=stage4.code;
      $("p4-editor").hidden=false;$("p4-trace").hidden=true;
@@ -3923,7 +4024,7 @@ $("p4-prev-ss").addEventListener("click",()=>{stopStage4();previousStage4SS();})
 $("p4-next-ss").addEventListener("click",()=>{stopStage4();nextStage4SS();});
 $("p4-play").addEventListener("click",startStage4Auto);
 const saved=readWorkspace();
-if(saved&&[1,2,3,4,5,6].includes(saved.schema)&&saved.main){
+if(saved&&[1,2,3,4,5,6,7].includes(saved.schema)&&saved.main){
  try{
   validate(saved.main.graph);
   graph=clone(saved.main.graph);
