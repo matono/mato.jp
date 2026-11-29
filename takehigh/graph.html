@@ -370,6 +370,89 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .graph-stage,.dfs-model-source,.compute-box{-webkit-overflow-scrolling:touch}
 @media(max-width:680px){.learning-footer{position:relative}}
 
+
+#page1 .editor-toolbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}
+#page1 .graph-presets{flex:1 1 270px;margin:0;padding:0;border:0}
+#page1 .editor-kind{flex:0 1 150px} #page1 .editor-kind select{width:100%}
+#page1 .editor-actions,#page1 .editor-tabs{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#page1 .editor-actions button,#page1 .editor-tabs button{min-height:40px}
+#page1 .editor-tabs button[aria-pressed=true],#page1 .editor-directions button[aria-pressed=true],#page1 .editor-matrix button[aria-pressed=true]{background:var(--prime-color);color:white;border-color:var(--prime-color)}
+#page1 .editor-workspace{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);gap:14px}
+#page1 .editor-canvas,#page1 .editor-inspector{border:1px solid var(--line);border-radius:5px;padding:10px;min-width:0}
+#page1 .editor-inspector .operation-section{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#page1 .editor-inspector .operation-section:last-child{border:0;margin:0;padding:0}
+#page1 .editor-inspector h3{font-size:14px;margin-bottom:7px}
+#page1 .editor-guide{font-size:12px;color:var(--muted);margin:6px 0}
+#page1 .editor-row{display:flex;gap:5px;align-items:end;flex-wrap:wrap}
+#page1 .editor-row .field{flex:1;min-width:70px}
+#page1 .editor-row select,#page1 .editor-row input{width:100%;min-width:0}
+#page1 .editor-inspector input{border:1px solid #adb9c2;border-radius:5px;padding:6px;min-height:38px;font:inherit;color:var(--fg);background:#fff;box-sizing:border-box}
+#page1 .editor-directions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+#page1 .editor-directions button{font-size:20px;min-height:44px;padding:3px}
+#page1 .editor-details{margin:8px 0}
+#page1 .editor-details summary{font-weight:650;color:var(--prime-color);cursor:pointer;padding:6px 0}
+#page1 .editor-matrix-scroll{overflow:auto;max-width:100%}
+#page1 .editor-matrix{border-collapse:separate;border-spacing:2px;width:max-content;margin:auto;font-size:12px}
+#page1 .editor-matrix th{min-width:30px;text-align:center;color:var(--muted)}
+#page1 .editor-matrix button{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:3px}
+#page1 .editor-edge-hit{cursor:pointer;stroke:transparent;stroke-width:22;fill:none;pointer-events:stroke}
+#page1 .editor-edge-hit:focus{stroke:#155c8640;outline:0}
+#page1 .editor-preview{stroke:var(--prime-color);stroke-width:3.5;stroke-dasharray:8 6;fill:none;pointer-events:none}
+#page1 .editor-node-tag{font-size:14px;font-weight:700;fill:var(--prime-color);text-anchor:middle;pointer-events:none}
+#page1 .editor-status{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px;overflow-wrap:anywhere}
+#page1 .editor-inspector .graph-selection{margin-top:8px}
+@media(max-width:920px){#page1 .editor-workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:590px){#page1 .editor-kind{flex:1 1 120px}#page1 .editor-matrix button{width:44px;height:44px;min-width:44px;min-height:44px}#page1 .editor-tabs button,#page1 .editor-actions button{min-height:44px}}
+
+#page1 .editor-edit-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+#page1 .editor-param{margin-top:7px;align-items:center}
+#page1 .editor-param input{flex:1;width:auto}
+#page1 .editor-add-row{display:grid;grid-template-columns:minmax(46px,1fr) minmax(46px,1fr) minmax(46px,1fr) auto auto;gap:4px;align-items:end}
+#page1 .editor-add-row .field{min-width:0}
+#page1 .editor-add-row select{min-width:0;width:100%;padding:4px 2px;text-align:center}
+#page1 .editor-add-row button{padding:4px 5px;min-height:35px;white-space:nowrap;font-size:12px}
+#page1 #editor-undirected-line{display:flex;min-height:35px;align-items:center;justify-content:center}
+#page1 .editor-edge-row{display:grid;grid-template-columns:minmax(40px,1fr) minmax(105px,2.2fr) minmax(40px,1fr) 35px;gap:4px;align-items:center;padding:3px;border-radius:4px}
+#page1 .editor-edge-row select{width:100%;min-width:0;padding:3px 2px;text-align:center}
+#page1 .editor-edge-row .editor-directions{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0}
+#page1 .editor-edge-row .editor-directions button{font-size:16px;min-height:35px;padding:2px 0}
+#page1 .editor-edge-row .editor-delete{width:35px;min-height:35px;padding:0;display:flex;align-items:center;justify-content:center}
+#page1 .editor-edge-head{font-size:11px;text-align:center;color:var(--muted)}
+#page1 .editor-edge-list{max-height:330px;overflow:auto}
+#page1 .editor-edge-row.selected,#page1 .vertex-value-field.selected{background:#e8f1f6;outline:1px solid var(--prime-color);outline-offset:-1px}
+#page1 .vertex-value-field{padding:4px;border-radius:4px;min-width:0}
+#page1 .vertex-value-field label{display:flex;align-items:center;justify-content:center;min-width:20px;font-weight:650;color:var(--prime-color)}
+#page1 .vertex-value-field input{padding:4px;min-width:0}
+#page1 .editor-undirected{text-align:center;font-size:18px}
+@media(max-width:590px){#page1 .editor-add-row button,#page1 .editor-edge-row .editor-directions button,#page1 .editor-edge-row .editor-delete{min-height:44px}#page1 .editor-edge-row{grid-template-columns:minmax(40px,1fr) minmax(108px,2.2fr) minmax(40px,1fr) 44px}#page1 .editor-edge-row .editor-delete{width:44px}}
+
+/* ①: one control height, independent of native browser font/padding metrics. */
+#page1{--editor-control-height:40px}
+@media(max-width:850px){#page1{--editor-control-height:44px}}
+#page1 .editor-toolbar button,#page1 .editor-toolbar select,#page1 .editor-toolbar input,
+#page1 .editor-canvas button,#page1 .editor-inspector button,#page1 .editor-inspector select,#page1 .editor-inspector input,#page1 .editor-delete-confirm button{
+ box-sizing:border-box;height:var(--editor-control-height);min-height:var(--editor-control-height);max-height:var(--editor-control-height);
+ font-size:13px;line-height:normal;vertical-align:middle;
+}
+#page1 .editor-toolbar button,#page1 .editor-inspector button,#page1 .editor-canvas button,#page1 .editor-delete-confirm button{padding-block:0}
+#page1 .graph-preset-row{grid-template-columns:minmax(0,1fr) repeat(4,var(--editor-control-height))}
+#page1 .editor-history-actions{padding-left:8px;border-left:1px solid var(--line)}
+#page1 .editor-icon-label{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+#page1 .editor-icon-label svg{flex:none;display:block}
+#page1 .editor-add-row{grid-template-columns:repeat(3,minmax(46px,1fr)) repeat(2,var(--editor-control-height))}
+#page1 .editor-add-row .graph-icon-button{padding:0}
+#page1 .editor-toolbar .graph-presets{flex-basis:330px}
+@media(max-width:420px){#page1 .editor-toolbar .graph-presets{flex-basis:100%}#page1 .editor-history-actions{padding-left:0;border-left:0}}
+#page1 .graph-icon-button,#page1 .editor-edge-row .editor-delete{width:var(--editor-control-height);min-width:var(--editor-control-height);padding:0}
+#page1 .editor-edge-row{grid-template-columns:repeat(3,minmax(40px,1fr)) var(--editor-control-height)}
+#page1 .editor-edge-row select,#page1 .editor-add-row select{font-size:14px;padding:0 4px}
+#page1 .editor-add-row button{font-size:12px;padding-inline:5px}
+#page1 .editor-undirected,#page1 #editor-undirected-line{height:var(--editor-control-height);min-height:var(--editor-control-height);display:flex;align-items:center;justify-content:center}
+#page1 .editor-matrix button{width:var(--editor-control-height);min-width:var(--editor-control-height)}
+#page1 .editor-delete-confirm{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid var(--line);padding:8px 10px;border-radius:5px;margin:8px 0}
+#page1 .editor-delete-confirm span{font-size:13px;overflow-wrap:anywhere}
+#page1 .editor-delete-confirm[hidden]{display:none}
+
 </style>
 <style>
 [hidden]{display:none!important}
@@ -408,57 +491,67 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
   <button id="tab5" class="stage" type="button">⑤ Playground</button>
  </div></div>
 </nav>
+<!-- Microsoft Fluent UI System Icons (24 Regular). Source: https://github.com/microsoft/fluentui-system-icons
+MIT License
+
+Copyright (c) 2020 Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <section id="page1" aria-labelledby="title1">
-<div class="page-head"><h2 id="title1">① グラフとは何か</h2>
-<div class="page-description">
-<p><strong>グラフ</strong>は、<strong>頂点</strong>と、それらをつなぐ<strong>辺</strong>からなるデータ構造です。人のつながりや論文の引用関係など、さまざまな<strong>関係を表現</strong>でき、幅広い分野で使われています。</p>
-<p>この教材で使うグラフを作ってみましょう。あらかじめ用意されたグラフを使うこともできます。まず有向・無向を選び、次に頂点数を決め、最後に頂点どうしをつなぐ辺を編集してください。</p>
+<div class="page-head"><h2 id="title1">① グラフとは何か</h2><div class="page-description"><p><strong>グラフ</strong>は、<strong>頂点</strong>と、それらをつなぐ<strong>辺</strong>からなるデータ構造です。さまざまな関係を表現できます。</p><p>頂点や辺を編集し、このあとの教材で使うグラフを作ってみましょう。</p></div></div>
+<div class="editor-toolbar"><div class="operation-section graph-presets">
+<label class="graph-preset-label" for="graph-preset1">グラフ定義</label>
+<div class="graph-preset-row">
+ <div class="graph-name-control"><select id="graph-preset1" aria-label="グラフ定義を選択"></select><input id="graph-name1" type="text" maxlength="60" aria-label="ユーザグラフ名を変更" hidden></div>
+ <button type="button" id="editor-new" class="graph-icon-button" aria-label="新規グラフ" title="新規グラフ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M18.5 20C18.5 20.275 18.276 20.5 18 20.5H12.2678C11.9806 21.051 11.6168 21.5557 11.1904 22H18C19.104 22 20 21.104 20 20V9.828C20 9.298 19.789 8.789 19.414 8.414L13.585 2.586C13.2277 2.22867 12.6729 2 12.172 2H6C4.896 2 4 2.896 4 4V11.4982C4.47417 11.3004 4.97679 11.1572 5.5 11.0764V4C5.5 3.725 5.724 3.5 6 3.5H12V8C12 9.104 12.896 10 14 10H18.5V20ZM13.5 4.621L17.378 8.5H14C13.724 8.5 13.5 8.275 13.5 8V4.621ZM12 17.5C12 14.4624 9.53757 12 6.5 12C3.46243 12 1 14.4624 1 17.5C1 20.5376 3.46243 23 6.5 23C9.53757 23 12 20.5376 12 17.5ZM7.00065 18L7.00111 20.5035C7.00111 20.7797 6.77725 21.0035 6.50111 21.0035C6.22497 21.0035 6.00111 20.7797 6.00111 20.5035L6.00065 18H3.4956C3.21973 18 2.99609 17.7762 2.99609 17.5C2.99609 17.2239 3.21973 17 3.4956 17H6.00046L6 14.4993C6 14.2231 6.22386 13.9993 6.5 13.9993C6.77614 13.9993 7 14.2231 7 14.4993L7.00046 17H9.49659C9.77246 17 9.99609 17.2239 9.99609 17.5C9.99609 17.7762 9.77246 18 9.49659 18H7.00065Z" fill="currentColor"/></svg></button>
+ <button type="button" id="graph-rename1" class="graph-icon-button" aria-label="グラフ名を変更" title="グラフ名を変更"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.9519 3.0481C19.5543 1.65058 17.2885 1.65064 15.8911 3.04825L3.94103 14.9997C3.5347 15.4061 3.2491 15.9172 3.116 16.4762L2.02041 21.0777C1.96009 21.3311 2.03552 21.5976 2.21968 21.7817C2.40385 21.9659 2.67037 22.0413 2.92373 21.981L7.52498 20.8855C8.08418 20.7523 8.59546 20.4666 9.00191 20.0601L20.952 8.10861C22.3493 6.71112 22.3493 4.4455 20.9519 3.0481ZM16.9518 4.10884C17.7634 3.29709 19.0795 3.29705 19.8912 4.10876C20.7028 4.9204 20.7029 6.23632 19.8913 7.04801L19 7.93946L16.0606 5.00012L16.9518 4.10884ZM15 6.06084L17.9394 9.00018L7.94119 18.9995C7.73104 19.2097 7.46668 19.3574 7.17755 19.4263L3.76191 20.2395L4.57521 16.8237C4.64402 16.5346 4.79168 16.2704 5.00175 16.0603L15 6.06084Z" fill="currentColor"/></svg></button>
+ <button type="button" id="graph-copy1" class="graph-icon-button" aria-label="グラフを複製" title="グラフを複製"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 8.5H5.25C4.2835 8.5 3.5 9.2835 3.5 10.25V18.75C3.5 19.7165 4.2835 20.5 5.25 20.5H11.25C12.2165 20.5 13 19.7165 13 18.75V18H14.5V18.75C14.5 20.5449 13.0449 22 11.25 22H5.25C3.45507 22 2 20.5449 2 18.75V10.25C2 8.45507 3.45507 7 5.25 7H8.5V8.5ZM18.75 2C20.5449 2 22 3.45507 22 5.25V13.75C22 15.5449 20.5449 17 18.75 17H12.75C10.9551 17 9.5 15.5449 9.5 13.75V5.25C9.5 3.45507 10.9551 2 12.75 2H18.75ZM12.75 3.5C11.7835 3.5 11 4.2835 11 5.25V13.75C11 14.7165 11.7835 15.5 12.75 15.5H18.75C19.7165 15.5 20.5 14.7165 20.5 13.75V5.25C20.5 4.2835 19.7165 3.5 18.75 3.5H12.75Z" fill="currentColor"/></svg></button>
+ <button type="button" id="graph-delete1" class="graph-icon-button" aria-label="グラフを削除" title="グラフを削除"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M10 5H14C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5ZM8.5 5C8.5 3.067 10.067 1.5 12 1.5C13.933 1.5 15.5 3.067 15.5 5H21.25C21.6642 5 22 5.33579 22 5.75C22 6.16421 21.6642 6.5 21.25 6.5H19.9309L18.7589 18.6112C18.5729 20.5334 16.9575 22 15.0263 22H8.97369C7.04254 22 5.42715 20.5334 5.24113 18.6112L4.06908 6.5H2.75C2.33579 6.5 2 6.16421 2 5.75C2 5.33579 2.33579 5 2.75 5H8.5ZM10.5 9.75C10.5 9.33579 10.1642 9 9.75 9C9.33579 9 9 9.33579 9 9.75V17.25C9 17.6642 9.33579 18 9.75 18C10.1642 18 10.5 17.6642 10.5 17.25V9.75ZM14.25 9C14.6642 9 15 9.33579 15 9.75V17.25C15 17.6642 14.6642 18 14.25 18C13.8358 18 13.5 17.6642 13.5 17.25V9.75C13.5 9.33579 13.8358 9 14.25 9ZM6.73416 18.4667C6.84577 19.62 7.815 20.5 8.97369 20.5H15.0263C16.185 20.5 17.1542 19.62 17.2658 18.4667L18.4239 6.5H5.57608L6.73416 18.4667Z" fill="currentColor"/></svg></button>
 </div></div>
-<div class="workspace">
-<section class="graph-area" aria-label="グラフ表示">
-<div class="section-heading"><h3>頂点と辺</h3><div class="graph-title-controls"><span id="count1" class="muted"></span><div class="graph-zoom-controls" role="group" aria-label="グラフ1の表示倍率"><button type="button" id="zoom-fit1" aria-pressed="true">全体表示</button><button type="button" id="zoom-actual1" aria-pressed="false">100%</button><button type="button" id="zoom-out1" aria-label="縮小">−</button><output id="zoom-percent1">—</output><button type="button" id="zoom-in1" aria-label="拡大">＋</button></div></div></div>
-<div class="graph-stage" id="graph-view1"><svg id="graph1" viewBox="0 0 700 700" role="group" aria-label="有向グラフ。頂点を選ぶと入辺と出辺を確認できます">
+<div class="editor-actions editor-history-actions" role="group" aria-label="編集履歴"><button type="button" id="editor-undo" class="graph-icon-button" aria-label="元に戻す（0件）" title="元に戻す（0件）"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4.75 2C5.1297 2 5.44349 2.28215 5.49315 2.64823L5.5 2.75V8.44L10.0743 3.88014C12.5163 1.43819 16.4385 1.37863 18.9526 3.70146L19.1385 3.88014C21.6415 6.38313 21.6415 10.4413 19.1385 12.9443L10.2933 21.7835C10.0003 22.0762 9.52558 22.0759 9.23269 21.783C8.93979 21.4901 8.94013 21.0151 9.23315 20.7223L18.0778 11.8836C19.995 9.96641 19.995 6.85801 18.0778 4.9408C16.2187 3.08169 13.2395 3.02535 11.3118 4.77248L11.1342 4.94156L6.562 9.5L12.25 9.50018C12.6297 9.50018 12.9435 9.78234 12.9932 10.1484L13 10.2502C13 10.6299 12.7178 10.9437 12.3518 10.9933L12.25 11.0002H4.75C4.3703 11.0002 4.05651 10.718 4.00685 10.352L4 10.2502V2.75C4 2.33579 4.33579 2 4.75 2Z" fill="currentColor"/></svg></button><button type="button" id="editor-redo" class="graph-icon-button" aria-label="やり直す（0件）" title="やり直す（0件）"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M19.2501 2C18.8704 2 18.5566 2.28215 18.507 2.64823L18.5001 2.75V8.44L13.9258 3.88014C11.4838 1.43819 7.56165 1.37863 5.0475 3.70146L4.86162 3.88014C2.35863 6.38313 2.35863 10.4413 4.86162 12.9443L13.7068 21.7835C13.9998 22.0762 14.4745 22.0759 14.7674 21.783C15.0603 21.4901 15.06 21.0151 14.767 20.7223L5.92228 11.8836C4.00507 9.96641 4.00507 6.85801 5.92228 4.9408C7.78139 3.08169 10.7606 3.02535 12.6883 4.77248L12.8659 4.94156L17.4381 9.5L11.7501 9.50018C11.3704 9.50018 11.0566 9.78234 11.007 10.1484L11.0001 10.2502C11.0001 10.6299 11.2823 10.9437 11.6483 10.9933L11.7501 11.0002H19.2501C19.6298 11.0002 19.9436 10.718 19.9933 10.352L20.0001 10.2502V2.75C20.0001 2.33579 19.6643 2 19.2501 2Z" fill="currentColor"/></svg></button></div></div>
+<div id="editor-delete-confirm" class="editor-delete-confirm" role="group" aria-label="グラフ削除の確認" hidden><span id="editor-delete-question"></span><div class="editor-actions"><button type="button" id="editor-delete-cancel">キャンセル</button><button type="button" id="editor-delete-ok" class="primary">削除</button></div></div>
+<p id="editor-storage" class="editor-guide"></p>
+<div class="workspace editor-workspace"><section class="editor-canvas" aria-label="グラフキャンバス"><div class="section-heading"><div class="editor-tabs" role="group" aria-label="表示形式"><button type="button" id="editor-graph-view" class="editor-icon-label" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M18 5.5C16.6193 5.5 15.5 6.61929 15.5 8C15.5 9.38071 16.6193 10.5 18 10.5C19.3807 10.5 20.5 9.38071 20.5 8C20.5 6.61929 19.3807 5.5 18 5.5ZM14.0648 7.27888C14.4044 5.41393 16.0371 4 18 4C20.2091 4 22 5.79086 22 8C22 10.2091 20.2091 12 18 12C16.0651 12 14.451 10.6261 14.0802 8.80069C13.3164 8.98875 12.75 9.67823 12.75 10.5V13.5C12.75 15.1474 11.5243 16.5085 9.93517 16.7211C9.59563 18.5861 7.96294 20 6 20C3.79086 20 2 18.2091 2 16C2 13.7909 3.79086 12 6 12C7.93492 12 9.54896 13.3739 9.91985 15.1993C10.6836 15.0113 11.25 14.3218 11.25 13.5V10.5C11.25 8.85263 12.4757 7.49154 14.0648 7.27888ZM6 13.5C4.61929 13.5 3.5 14.6193 3.5 16C3.5 17.3807 4.61929 18.5 6 18.5C7.38071 18.5 8.5 17.3807 8.5 16C8.5 14.6193 7.38071 13.5 6 13.5Z" fill="currentColor"/></svg><span>グラフ</span></button><button type="button" id="editor-matrix-mode" class="editor-icon-label" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.75 13C9.99264 13 11 14.0074 11 15.25V18.75C11 19.9926 9.99264 21 8.75 21H5.25C4.00736 21 3 19.9926 3 18.75V15.25C3 14.0074 4.00736 13 5.25 13H8.75ZM18.75 13C19.9926 13 21 14.0074 21 15.25V18.75C21 19.9926 19.9926 21 18.75 21H15.25C14.0074 21 13 19.9926 13 18.75V15.25C13 14.0074 14.0074 13 15.25 13H18.75ZM8.75 14.5H5.25C4.83579 14.5 4.5 14.8358 4.5 15.25V18.75C4.5 19.1642 4.83579 19.5 5.25 19.5H8.75C9.16421 19.5 9.5 19.1642 9.5 18.75V15.25C9.5 14.8358 9.16421 14.5 8.75 14.5ZM18.75 14.5H15.25C14.8358 14.5 14.5 14.8358 14.5 15.25V18.75C14.5 19.1642 14.8358 19.5 15.25 19.5H18.75C19.1642 19.5 19.5 19.1642 19.5 18.75V15.25C19.5 14.8358 19.1642 14.5 18.75 14.5ZM8.75 3C9.99264 3 11 4.00736 11 5.25V8.75C11 9.99264 9.99264 11 8.75 11H5.25C4.00736 11 3 9.99264 3 8.75V5.25C3 4.00736 4.00736 3 5.25 3H8.75ZM18.75 3C19.9926 3 21 4.00736 21 5.25V8.75C21 9.99264 19.9926 11 18.75 11H15.25C14.0074 11 13 9.99264 13 8.75V5.25C13 4.00736 14.0074 3 15.25 3H18.75ZM8.75 4.5H5.25C4.83579 4.5 4.5 4.83579 4.5 5.25V8.75C4.5 9.16421 4.83579 9.5 5.25 9.5H8.75C9.16421 9.5 9.5 9.16421 9.5 8.75V5.25C9.5 4.83579 9.16421 4.5 8.75 4.5ZM18.75 4.5H15.25C14.8358 4.5 14.5 4.83579 14.5 5.25V8.75C14.5 9.16421 14.8358 9.5 15.25 9.5H18.75C19.1642 9.5 19.5 9.16421 19.5 8.75V5.25C19.5 4.83579 19.1642 4.5 18.75 4.5Z" fill="currentColor"/></svg><span>隣接行列</span></button></div><div class="graph-title-controls"><span id="count1" class="muted"></span><div class="graph-zoom-controls" role="group" aria-label="グラフ1の表示倍率"><button type="button" id="zoom-fit1" aria-pressed="true">全体表示</button><button type="button" id="zoom-actual1" aria-pressed="false">100%</button><button type="button" id="zoom-out1" aria-label="縮小">−</button><output id="zoom-percent1">—</output><button type="button" id="zoom-in1" aria-label="拡大">＋</button></div></div></div><p id="editor-guide" class="editor-guide" role="status"></p><div class="graph-stage" id="graph-view1"><svg id="graph1" viewBox="0 0 700 700" role="group" aria-label="有向グラフ。頂点を選ぶと入辺と出辺を確認できます">
 <defs>
 <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#9caab5"/></marker>
 <marker id="arrow1-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#155c86"/></marker>
-</defs><g id="edge-layer1"></g><g id="vertex-layer1"></g></svg></div>
-<div class="graph-selection">
+</defs><g id="edge-layer1"></g><g id="editor-preview-layer"></g><g id="vertex-layer1"></g></svg></div>
+
+
+<div id="editor-matrix-view" class="editor-matrix-scroll" hidden><div id="editor-matrix"></div></div><div class="graph-selection">
 <div id="vertex-info" role="status" aria-live="polite"></div>
 <div class="cycle-section" aria-label="選択した頂点の閉路"><span class="cycle-label">閉路：</span><div id="cycle-list" class="cycle-list" aria-live="polite"></div></div>
 </div>
 <p id="cycle-extra" class="cycle-extra" hidden>ほかにもサイクルがあります。</p>
 </section>
-<section class="operations" aria-labelledby="operation-title">
-<div class="section-heading"><h3 id="operation-title">グラフを編集する</h3></div>
-<div class="operation-section graph-presets">
-<label class="graph-preset-label" for="graph-preset1">グラフ定義</label>
-<div class="graph-preset-row">
- <div class="graph-name-control"><select id="graph-preset1" aria-label="グラフ定義を選択"></select><input id="graph-name1" type="text" maxlength="60" aria-label="ユーザグラフ名を変更" hidden></div>
- <button type="button" id="graph-rename1" class="graph-icon-button" aria-label="グラフ名を変更" title="グラフ名を変更"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20H21"/><path d="M16 4a2.12 2.12 0 0 1 3 3L8.5 17.5 4 19l1.5-4.5L16 4z"/></svg></button>
- <button type="button" id="graph-copy1" class="graph-icon-button" aria-label="グラフを複製" title="グラフを複製"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
- <button type="button" id="graph-delete1" class="graph-icon-button" aria-label="グラフを削除" title="グラフを削除"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7H20M10 4h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
-</div></div>
-<div class="operation-section graph-property-grid">
- <div class="field"><label for="graph-mode1">グラフの種類</label><select id="graph-mode1"><option value="directed">有向グラフ</option><option value="undirected">無向グラフ</option></select></div>
- <div class="field"><label for="vertex-count">頂点数</label><select id="vertex-count" aria-label="頂点数"></select></div>
+<section class="editor-inspector" aria-label="グラフの編集">
+<div class="editor-tabs editor-edit-tabs" role="group" aria-label="編集モード"><button type="button" id="editor-vertex" class="editor-icon-label" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.5C7.30558 3.5 3.5 7.30558 3.5 12C3.5 16.6944 7.30558 20.5 12 20.5C16.6944 20.5 20.5 16.6944 20.5 12C20.5 7.30558 16.6944 3.5 12 3.5ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z" fill="currentColor"/></svg><span>頂点編集</span></button><button type="button" id="editor-edge" class="editor-icon-label" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M10.7507 3C10.3365 3 10.0007 3.33579 10.0007 3.75C10.0007 4.16421 10.3365 4.5 10.7507 4.5H18.4198L3.22003 19.6998C2.92145 19.9983 2.92145 20.4824 3.22003 20.781C3.5186 21.0796 4.00269 21.0796 4.30126 20.781L19.5007 5.58158V13.25C19.5007 13.6642 19.8365 14 20.2507 14C20.6649 14 21.0007 13.6642 21.0007 13.25V3.75C21.0007 3.33579 20.6649 3 20.2507 3H10.7507Z" fill="currentColor"/></svg><span>辺編集</span></button></div>
+<div id="editor-vertex-panel">
+<div class="operation-section"><div class="section-heading"><h3>頂点数</h3><div class="editor-actions"><button type="button" id="editor-minus" aria-label="末尾の頂点を削除">−</button><select id="vertex-count" aria-label="頂点数"></select><button type="button" id="editor-plus" aria-label="頂点を追加">＋</button></div></div><p class="editor-guide">2〜12頂点。減らすと末尾の頂点とその辺が削除されます。</p></div>
+<div class="operation-section"><h3>初期valueのプリセット</h3><div class="editor-row"><div class="field"><select id="initial-values-preset" aria-label="初期valueのプリセット"><option value="sssp">SSSP（開始頂点−1、残り∞）</option><option value="id">CC（頂点ID）</option><option value="rank">PageRank（1 / 頂点数）</option><option value="custom">全頂点を指定値に設定</option></select></div><button type="button" id="initial-values-apply" class="primary">適用</button></div><div class="editor-row editor-param" id="editor-bulk-start"><label for="editor-start">開始頂点</label><select id="editor-start"></select></div><div class="editor-row editor-param" id="editor-bulk-custom" hidden><label for="initial-values-custom">設定する値</label><input type="text" id="initial-values-custom" placeholder="数値または∞" value="0"></div></div>
+<div class="operation-section"><h3>頂点の初期value</h3><div id="vertex-values" class="vertex-values" aria-label="頂点ごとの初期value"></div><p id="initial-values-status" class="hint" role="status"></p></div></div>
+<div id="editor-edge-panel" hidden><div class="operation-section"><div class="editor-tabs editor-edit-tabs" role="group" aria-label="グラフの種類"><button type="button" id="editor-directed" aria-pressed="true">有向グラフ</button><button type="button" id="editor-undirected" aria-pressed="false">無向グラフ</button></div></div>
+<div class="operation-section"><h3>新しい辺</h3><div class="editor-add-row"><div class="field"><label for="edge-from">左頂点</label><select id="edge-from"></select></div><div class="field"><label for="edge-direction" id="editor-direction-label">方向</label><select id="edge-direction"><option value="right">→</option><option value="left">←</option><option value="both">↔</option></select><span id="editor-undirected-line" hidden>―</span></div><div class="field"><label for="edge-to">右頂点</label><select id="edge-to"></select></div><button type="button" id="add-random-edge" class="graph-icon-button" aria-label="ランダムに追加候補を選択" title="ランダムに追加候補を選択"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M19.2803 4.71967C18.9874 4.42678 18.5126 4.42678 18.2197 4.71967C17.9268 5.01256 17.9268 5.48744 18.2197 5.78033L19.4393 6.99999H19.25C15.332 6.99999 12.8269 9.30232 10.5579 11.3877L10.4925 11.4477C8.15388 13.5968 6.04432 15.5 2.75 15.5C2.33579 15.5 2 15.8358 2 16.25C2 16.6642 2.33579 17 2.75 17C6.66803 17 9.1731 14.6977 11.4421 12.6123L11.4421 12.6123L11.5075 12.5522C13.8461 10.4032 15.9557 8.49999 19.25 8.49999H19.4393L18.2197 9.71966C17.9268 10.0126 17.9268 10.4874 18.2197 10.7803C18.5126 11.0732 18.9874 11.0732 19.2803 10.7803L21.7803 8.28032C21.921 8.13967 22 7.9489 22 7.74999C22 7.55108 21.921 7.36031 21.7803 7.21966L19.2803 4.71967ZM2.75 6.99983C5.99799 6.99983 8.27497 8.58203 10.2514 10.3112C10.1492 10.4048 10.0482 10.4978 9.94821 10.5897L9.81591 10.7113C9.58463 10.9239 9.35843 11.1309 9.13588 11.3316C7.28326 9.73131 5.39993 8.49983 2.75 8.49983C2.33579 8.49983 2 8.16405 2 7.74983C2 7.33562 2.33579 6.99983 2.75 6.99983ZM19.25 16.9998C16.0021 16.9998 13.7251 15.4177 11.7487 13.6885C11.8507 13.5951 11.9515 13.5023 12.0513 13.4105L12.0518 13.4101L12.1841 13.2885C12.4154 13.0759 12.6416 12.8688 12.8642 12.6681C14.7168 14.2684 16.6001 15.4998 19.25 15.4998H19.4393L18.2197 14.2802C17.9268 13.9873 17.9268 13.5124 18.2197 13.2195C18.5126 12.9266 18.9874 12.9266 19.2803 13.2195L21.7803 15.7195C21.921 15.8602 22 16.0509 22 16.2498C22 16.4487 21.921 16.6395 21.7803 16.7802L19.2803 19.2802C18.9874 19.5731 18.5126 19.5731 18.2197 19.2802C17.9268 18.9873 17.9268 18.5124 18.2197 18.2195L19.4393 16.9998H19.25Z" fill="currentColor"/></svg></button><button type="button" id="add-edge" class="graph-icon-button primary" aria-label="辺を追加" title="辺を追加"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3.25C12.4142 3.25 12.75 3.58579 12.75 4V11.25H20C20.4142 11.25 20.75 11.5858 20.75 12C20.75 12.4142 20.4142 12.75 20 12.75H12.75V20C12.75 20.4142 12.4142 20.75 12 20.75C11.5858 20.75 11.25 20.4142 11.25 20V12.75H4C3.58579 12.75 3.25 12.4142 3.25 12C3.25 11.5858 3.58579 11.25 4 11.25H11.25V4C11.25 3.58579 11.5858 3.25 12 3.25Z" fill="currentColor"/></svg></button></div></div>
+<div class="operation-section"><div class="section-heading"><h3>既存の辺</h3><span id="editor-edge-count" class="hint"></span></div><div class="editor-edge-row editor-edge-head" aria-hidden="true"><span>左頂点</span><span id="editor-list-direction">方向</span><span>右頂点</span><span></span></div><div id="editor-edge-list" class="editor-edge-list" aria-label="既存の辺"></div></div>
 </div>
-<div class="operation-section initial-values-section">
-<h3>頂点の初期value</h3>
-<div class="form-row"><div class="field"><label for="initial-values-preset">一括設定</label><select id="initial-values-preset"><option value="sssp">SSSP（頂点1を−1、残り∞）</option><option value="zero">すべて0</option><option value="infinity">すべて∞</option><option value="id">CC（頂点ID）</option><option value="rank">PageRank（1 / 頂点数）</option><option value="custom">すべて右の値</option></select></div><input type="text" id="initial-values-custom" aria-label="全頂点に設定する値" placeholder="数値または∞" hidden><button type="button" id="initial-values-apply">適用</button></div>
-<div id="vertex-values" class="vertex-values" aria-label="頂点ごとの初期value"></div>
-<p id="initial-values-status" class="hint" role="status"></p>
-</div>
-<div class="operation-section"><h3>辺の接続・向きを選ぶ</h3>
-<div class="edge-row edge-head" aria-hidden="true"><span>左の頂点</span><span>方向</span><span>右の頂点</span></div>
-<div id="edge-list" class="edges-list" aria-label="頂点ペアと辺の向き"></div>
-<div class="form-row" style="margin-top:12px">
-<div class="field"><label for="edge-from">左の頂点</label><select id="edge-from"></select></div>
-<div class="field"><label for="edge-to">右の頂点</label><select id="edge-to"></select></div>
-<div class="field"><label for="edge-direction">方向</label><select id="edge-direction"><option value="right">→</option><option value="left">←</option><option value="both">↔</option></select></div>
-<button id="add-edge" class="primary" type="button">辺を追加</button><button id="add-random-edge" type="button">ランダムに1辺追加</button></div>
-<div id="edge-message" class="feedback" role="status" aria-live="polite"></div>
-</div></section></div>
-</section>
+<div id="edge-message" class="editor-status" role="status" aria-live="polite"></div></section></div></section>
 <section id="page2" aria-labelledby="title2" hidden>
 <div class="page-head"><h2 id="title2">② 逐次実行モデル：頂点を1つずつ順番に探索・処理する</h2>
 <div class="page-description">
@@ -1547,22 +1640,27 @@ function parseInitialValue(raw){
 }
 function renderInitialValues(){
  const list=$("vertex-values"),frag=document.createDocumentFragment();
- for(const id of graph.vertices){
-  const row=document.createElement("div");row.className="vertex-value-field";
+ // Keep existing input elements when the vertex IDs are unchanged, so a
+ // change event caused by moving focus does not destroy the next input.
+ const reuse=list.children.length===graph.vertices.length&&graph.vertices.every((id,i)=>Number(list.children[i].dataset.vertex)===id);
+ if(reuse){
+  for(const id of graph.vertices){const input=$("vertex-value-"+id),raw=graph.values[id-1];input.value=raw==="Infinity"?"∞":String(raw);}
+ }else for(const id of graph.vertices){
+  const row=document.createElement("div");row.className="vertex-value-field";row.dataset.vertex=String(id);
   const label=document.createElement("label");label.htmlFor="vertex-value-"+id;label.textContent=String(id);
   const input=document.createElement("input");input.id=label.htmlFor;input.type="text";
   const raw=graph.values[id-1];input.value=raw==="Infinity"?"∞":String(raw);
   input.setAttribute("aria-label","頂点"+id+"の初期value");
+  input.addEventListener("focus",()=>{selectedVertex=id;activeCycle=null;editorHighlight();renderCycles();draw(1);});
   input.addEventListener("change",()=>{
    let v;try{v=parseInitialValue(input.value);}catch(e){input.value=graph.values[id-1]==="Infinity"?"∞":String(graph.values[id-1]);$("initial-values-status").textContent=e.message;return;}
    if(v===graph.values[id-1])return;
-   if(!prepareGraphEdit4()){input.value=graph.values[id-1]==="Infinity"?"∞":String(graph.values[id-1]);return;}
-   graph.values[id-1]=v;graphChanged();
+   if(!editorCommit(next=>{next.graph.values[id-1]=v;},"頂点"+id+"の初期valueを変更しました。"))input.value=graph.values[id-1]==="Infinity"?"∞":String(graph.values[id-1]);
   });
   input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();input.blur();}});
   row.append(label,input);frag.appendChild(row);
  }
- replaceChildrenCompat(list,frag);
+ if(!reuse)replaceChildrenCompat(list,frag);
  const source=ssspStart(graph);
  $("initial-values-status").textContent=source===null?"②・④のSSSPは現在の初期値では実行できません。":"SSSP実行可能：開始頂点 "+source;
 }
@@ -1570,14 +1668,196 @@ function bulkInitialValues(){
  const choice=$("initial-values-preset").value;
  let values;try{
   const custom=choice==="custom"?parseInitialValue($("initial-values-custom").value):0;
-  values=graph.vertices.map(id=>choice==="sssp"?(id===1?-1:"Infinity"):choice==="zero"?0:choice==="infinity"?"Infinity":choice==="id"?id:choice==="rank"?1/graph.vertices.length:custom);
+  values=graph.vertices.map(id=>choice==="sssp"?(id===Number($("editor-start").value)?-1:"Infinity"):choice==="zero"?0:choice==="infinity"?"Infinity":choice==="id"?id:choice==="rank"?1/graph.vertices.length:custom);
  }catch(e){$("initial-values-status").textContent=e.message;return;}
  if(values.every((v,i)=>v===graph.values[i]))return;
- if(!prepareGraphEdit4())return;
- graph.values=values;graphChanged();
+ editorCommit(next=>{next.graph.values=values;},"全頂点の初期valueを設定しました。");
 }
 let sequentialMode="recursive";
 let graph=clone(DEFAULT_GRAPH),selectedVertex=1,activeCycle=null,page=1,startVertex=1,frames=[],frameIndex=0,pregelHistory=[],pregelIndex=0,timer=null,isPlaying=false,motion=null;
+
+
+const editor={mode:"vertex",view:"graph",a:null,b:null,draft:"right",selected:null,rows:[],undo:[],redo:[],histories:new Map(),pendingDelete:null};
+function editorPairKey(a,b){return Math.min(a,b)+":"+Math.max(a,b);}
+function editorRows(g){return pairs(g).map(([a,b])=>[a,b,direction(g,a,b)]);}
+function editorEffective(g,rows,mode){
+ const next=clone(g);next.edges=[];const seen=new Set();
+ for(const row of rows){
+  if(!Array.isArray(row)||row.length!==3)throw Error("辺の保存形式が不正です");
+  const [a,b,d]=row,key=editorPairKey(a,b);
+  if(a===b||!next.vertices.includes(a)||!next.vertices.includes(b)||!["right","left","both"].includes(d)||seen.has(key))throw Error("辺の定義が不正です");
+  seen.add(key);setDirection(next,a,b,mode==="undirected"?"both":d);
+ }return next;
+}
+function editorStoredRows(g,mode,raw){
+ const rows=raw===undefined?editorRows(g):raw;
+ if(!Array.isArray(rows)||rows.length>66)throw Error("辺一覧が不正です");
+ const effective=editorEffective(g,rows,mode);
+ if(graphKey4(effective,mode)!==graphKey4(g,mode))throw Error("保存された辺一覧とグラフが一致しません");
+ return rows.map(r=>r.slice());
+}
+function editorSnapshot(){return {graph:clone(graph),mode:graphMode,rows:editor.rows.map(r=>r.slice())};}
+function editorUnconnected(g){
+ const seen=new Set(g.edges.map(e=>editorPairKey(...e))),result=[];
+ for(const a of g.vertices)for(const b of g.vertices)if(a<b&&!seen.has(a+":"+b))result.push([a,b]);return result;
+}
+function editorRandomChoice(g,mode,random=Math.random){
+ const candidates=editorUnconnected(g);if(!candidates.length)return null;
+ const choose=items=>items[Math.min(items.length-1,Math.max(0,Math.floor(random()*items.length)))];
+ const pair=choose(candidates);return {a:pair[0],b:pair[1],direction:mode==="undirected"?"both":choose(["right","left","both"])};
+}
+function editorPush(stack,snapshot){stack.push(snapshot);if(stack.length>60)stack.shift();}
+function editorUseHistory(id){
+ let history=editor.histories.get(id);
+ if(!id.startsWith("user:"))history={undo:[],redo:[]};
+ else if(!history){history={undo:[],redo:[]};editor.histories.set(id,history);}
+ editor.undo=history.undo;editor.redo=history.redo;
+}
+function editorReset(){editor.a=null;editor.b=null;editor.selected=null;editor.draft="right";}
+function editorLoad(d){editor.rows=editorStoredRows(d.graph,d.mode,d.edgeRows);graph=clone(d.graph);graphMode=d.mode;editorUseHistory(graphLibrary.selectedId);}
+function editorCommit(mutator,message){
+ cancelGraphDelete4();
+ const before=editorSnapshot(),next=editorSnapshot();
+ try{mutator(next);next.graph=editorEffective(next.graph,next.rows,next.mode);validate(next.graph);ensureStage4Graph(next.graph,next.mode);}catch(e){$("edge-message").textContent=e.message;return false;}
+ if(graphKey4(before.graph,before.mode)===graphKey4(next.graph,next.mode)&&JSON.stringify(before.rows)===JSON.stringify(next.rows))return false;
+ if(!prepareGraphEdit4())return false;
+ editorPush(editor.undo,before);editor.redo.length=0;graph=next.graph;graphMode=next.mode;editor.rows=next.rows;graphChanged();$("edge-message").textContent=message;return true;
+}
+function editorTravel(back){
+ cancelGraphDelete4();
+ const from=back?editor.undo:editor.redo,to=back?editor.redo:editor.undo;
+ if(!from.length||!currentUserGraph())return;
+ editorPush(to,editorSnapshot());const next=from.pop();graph=clone(next.graph);graphMode=next.mode;editor.rows=next.rows.map(r=>r.slice());editor.selected=null;graphChanged();$("edge-message").textContent=back?"変更を元に戻しました。":"変更をやり直しました。";
+}
+function editorPairValid(){return graph.vertices.includes(editor.a)&&graph.vertices.includes(editor.b)&&editor.a!==editor.b;}
+function editorActual(){return editorPairValid()?direction(graph,editor.a,editor.b):"none";}
+function editorSetMode(mode){editor.mode=mode;activeCycle=null;renderEditor();renderCycles();draw(1);}
+function editorSetView(view){editor.view=view;renderEditor();draw(1);}
+function editorHighlight(scroll=false){
+ for(const row of $("vertex-values").children)row.classList.toggle("selected",Number(row.dataset.vertex)===selectedVertex);
+ for(const row of $("editor-edge-list").children){
+  const on=Boolean(editor.selected&&row.dataset.pair===editor.selected);row.classList.toggle("selected",on);
+  if(on&&scroll&&typeof row.scrollIntoView==="function"){try{row.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){row.scrollIntoView(false);}}
+ }
+}
+function editorSetPair(a,b,scroll=false){
+ editor.a=graph.vertices.includes(a)?a:null;editor.b=graph.vertices.includes(b)&&b!==editor.a?b:null;
+ const actual=editorActual();editor.selected=actual!=="none"?editorPairKey(editor.a,editor.b):null;
+ if(editor.selected)editor.draft=actual;else if(graphMode==="undirected")editor.draft="both";else if(editor.draft==="none")editor.draft="right";
+ activeCycle=null;renderEditor();editorHighlight(scroll);draw(1);
+}
+function editorSelectEdge(a,b){editor.mode="edge";editorSetPair(a,b,true);}
+function editorSelectNode(id){
+ if(editor.mode==="edge"){
+  if(editor.a===null||editor.b!==null)editorSetPair(id,null);
+  else if(editor.a!==id)editorSetPair(editor.a,id,true);
+  else editorSetPair(null,null);
+ }else{selectedVertex=id;activeCycle=null;editorHighlight();renderCycles();draw(1);}
+}
+function editorFocusNode(id){for(const child of $("vertex-layer1").children)if(child.getAttribute("data-editor-node")===String(id)){if(typeof child.focus==="function")child.focus();break;}}
+function editorPopulate(id,selected,placeholder){
+ const el=$(id),frag=document.createDocumentFragment();if(placeholder)frag.appendChild(option("",placeholder));
+ graph.vertices.forEach(v=>frag.appendChild(option(v,v)));replaceChildrenCompat(el,frag);el.value=selected==null?"":String(selected);
+}
+function editorValidEndpoint(rows,a,b,except=-1){return a!==b&&!rows.some((r,i)=>i!==except&&editorPairKey(r[0],r[1])===editorPairKey(a,b));}
+function editorEditRow(i,a,b,d){
+ if(!editorValidEndpoint(editor.rows,a,b,i))return;
+ editor.selected=editorPairKey(a,b);editor.a=a;editor.b=b;editor.draft=graphMode==="undirected"?"both":d;
+ if(!editorCommit(next=>{next.rows[i]=[a,b,d];},"接続を変更しました。")){renderEditor();draw(1);}
+}
+function editorRenderEdges(){
+ const list=$("editor-edge-list"),top=list.scrollTop,frag=document.createDocumentFragment();
+ const selected=document.activeElement&&document.activeElement.id;
+ for(const [i,r] of editor.rows.entries()){
+  const [a,b,d]=r,row=document.createElement("div");row.className="editor-edge-row";row.dataset.pair=editorPairKey(a,b);
+  const endpoint=(side,id,other)=>{
+   const el=document.createElement("select");el.id="editor-row-"+i+"-"+side;el.setAttribute("aria-label","辺"+(i+1)+"の"+(side==="left"?"左":"右")+"頂点");
+   for(const v of graph.vertices)if(editorValidEndpoint(editor.rows,v,other,i))el.appendChild(option(v,v));el.value=String(id);
+   el.addEventListener("focus",()=>{editor.selected=row.dataset.pair;editorHighlight();draw(1);});
+   el.addEventListener("change",()=>editorEditRow(i,side==="left"?Number(el.value):a,side==="right"?Number(el.value):b,d));return el;
+  };
+  row.appendChild(endpoint("left",a,b));
+  if(graphMode==="directed"){
+   const choose=document.createElement("select");choose.id="editor-row-"+i+"-direction";
+   choose.setAttribute("aria-label","頂点"+a+"と"+b+"の辺の方向");
+   for(const [value,label] of [["right","→"],["left","←"],["both","↔"]])choose.appendChild(option(value,label));
+   choose.value=d;
+   choose.addEventListener("focus",()=>{editor.selected=row.dataset.pair;editorHighlight();draw(1);});
+   choose.addEventListener("change",()=>editorEditRow(i,a,b,choose.value));
+   row.appendChild(choose);
+  }else{const line=document.createElement("span");line.className="editor-undirected";line.textContent="―";row.appendChild(line);}
+  row.appendChild(endpoint("right",b,a));
+  const del=document.createElement("button");del.type="button";del.className="editor-delete";del.setAttribute("aria-label","頂点"+a+"と"+b+"の辺を削除");del.title="辺を削除";
+  const icon=$("graph-delete1").querySelector("svg");if(icon){const copy=icon.cloneNode(true);copy.setAttribute("focusable","false");del.appendChild(copy);}else del.textContent="削除";
+  del.addEventListener("click",()=>{editor.selected=null;editor.a=null;editor.b=null;editorCommit(next=>{next.rows.splice(i,1);},"辺を削除しました。");});row.appendChild(del);frag.appendChild(row);
+ }
+ if(!editor.rows.length){const p=document.createElement("p");p.className="hint";p.textContent="辺がありません。";frag.appendChild(p);}
+ replaceChildrenCompat(list,frag);list.scrollTop=top;
+ $("editor-edge-count").textContent=graphMode==="directed"?graph.edges.length+"辺・"+editor.rows.length+"組":editor.rows.length+"辺";
+ editorHighlight();const focus=selected&&$(selected);if(focus&&selected.startsWith("editor-row-")&&typeof focus.focus==="function"){try{focus.focus({preventScroll:true});}catch(e){focus.focus();}}
+}
+function editorToggleDirection(next,a,b){
+ const i=next.rows.findIndex(r=>editorPairKey(r[0],r[1])===editorPairKey(a,b));
+ if(next.mode==="undirected"){if(i>=0)next.rows.splice(i,1);else next.rows.push([a,b,"both"]);return;}
+ if(i<0){next.rows.push([a,b,"right"]);return;}
+ const row=next.rows[i],forward=row[0]===a,d=forward?row[2]:row[2]==="right"?"left":row[2]==="left"?"right":"both";
+ const replacement=d==="right"?"none":d==="left"?"both":"left";
+ if(replacement==="none")next.rows.splice(i,1);else row[2]=forward?replacement:replacement==="left"?"right":replacement==="right"?"left":"both";
+}
+function editorRenderMatrix(){
+ const table=document.createElement("table");table.className="editor-matrix";table.setAttribute("aria-label","隣接行列");
+ const head=document.createElement("thead"),hr=document.createElement("tr"),corner=document.createElement("th");corner.textContent="元＼先";hr.appendChild(corner);
+ for(const b of graph.vertices){const th=document.createElement("th");th.scope="col";th.textContent=b;hr.appendChild(th);}head.appendChild(hr);table.appendChild(head);
+ const tbody=document.createElement("tbody");
+ for(const a of graph.vertices){const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=a;tr.appendChild(th);
+  for(const b of graph.vertices){const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.id="matrix-"+a+"-"+b;
+   const present=graph.edges.some(e=>e[0]===a&&e[1]===b);btn.disabled=a===b;btn.textContent=a===b?"—":present?"1":"0";btn.setAttribute("aria-pressed",String(present));btn.setAttribute("aria-label","頂点"+a+"から頂点"+b+"への辺："+(present?"あり":"なし"));
+   btn.addEventListener("click",()=>{editor.selected=editorPairKey(a,b);editorCommit(next=>editorToggleDirection(next,a,b),"接続を変更しました。");const again=$(btn.id);if(again)again.focus();});td.appendChild(btn);tr.appendChild(td);
+  }tbody.appendChild(tr);
+ }table.appendChild(tbody);replaceChildrenCompat($("editor-matrix"),table);
+}
+function editorBulkFields(){const c=$("initial-values-preset").value;$("editor-bulk-start").hidden=c!=="sssp";$("editor-bulk-custom").hidden=c!=="custom";}
+function renderEditor(){
+ const matrix=editor.view==="matrix",edge=editor.mode==="edge",valid=editorPairValid(),actual=editorActual();
+ if(!graph.vertices.includes(selectedVertex))selectedVertex=graph.vertices[0];
+ for(const [id,on] of [["editor-vertex",!edge],["editor-edge",edge],["editor-graph-view",!matrix],["editor-matrix-mode",matrix],["editor-directed",graphMode==="directed"],["editor-undirected",graphMode==="undirected"]])$(id).setAttribute("aria-pressed",String(on));
+ $("graph-view1").hidden=matrix;$("editor-matrix-view").hidden=!matrix;$("graph1").setAttribute("aria-label",(graphMode==="directed"?"有向":"無向")+"グラフ。頂点や辺を選択して編集できます。");$("editor-vertex-panel").hidden=edge;$("editor-edge-panel").hidden=!edge;
+ $("editor-guide").textContent=matrix?"行＝接続元、列＝接続先。セルを選ぶと接続を切り替えます。":edge?"既存辺を選択、または2頂点を選択して新しい辺の候補を設定します。":"頂点を選択すると対応する初期valueを強調します。";
+ $("editor-minus").disabled=graph.vertices.length<=2;$("editor-plus").disabled=graph.vertices.length>=12;$("vertex-count").value=String(graph.vertices.length);
+ for(const [id,label,stack] of [["editor-undo","元に戻す",editor.undo],["editor-redo","やり直す",editor.redo]]){
+  const btn=$(id),description=label+"（"+stack.length+"件）";
+  btn.disabled=stack.length===0;btn.title=description;btn.setAttribute("aria-label",description);
+ }
+ $("editor-new").disabled=graphLibrary.users.length>=MAX_USER_GRAPHS;
+ $("editor-storage").textContent=stage4.storageAvailable?(currentUserGraph()?"このブラウザに自動保存します。":"組み込みグラフを編集するとユーザグラフとして保存します。"):"このブラウザでは自動保存できません。";
+ editorPopulate("edge-from",editor.a,"選択");editorPopulate("edge-to",editor.b,"選択");
+ const undirected=graphMode==="undirected";$("edge-direction").hidden=undirected;$("editor-undirected-line").hidden=!undirected;
+ $("editor-direction-label").textContent=undirected?"接続":"方向";$("editor-list-direction").textContent=undirected?"接続":"方向";
+ if(undirected)editor.draft="both";$("edge-direction").value=editor.draft;
+ $("add-edge").disabled=!valid||actual!=="none";
+ $("add-random-edge").disabled=editorUnconnected(graph).length===0;
+ const start=ssspStart(graph)||Number($("editor-start").value)||selectedVertex;editorPopulate("editor-start",graph.vertices.includes(start)?start:selectedVertex);editorBulkFields();
+ if(edge)editorRenderEdges();editorHighlight();if(matrix)editorRenderMatrix();
+}
+function editorResize(n){if(n!==graph.vertices.length)editorCommit(next=>{resize(next.graph,n);next.rows=next.rows.filter(r=>r[0]<=n&&r[1]<=n);},"頂点数を変更しました。");$("vertex-count").value=String(graph.vertices.length);}
+function editorNew(){
+ if(graphLibrary.users.length>=MAX_USER_GRAPHS)return;
+ const g={vertices:graph.vertices.slice(),edges:[],values:defaultValues(graph)},names=new Set(graphLibrary.users.map(x=>x.name));let n=1;while(names.has("新規グラフ "+n))n++;
+ const d={id:nextGraphId4(),name:"新規グラフ "+n,graph:clone(g),mode:graphMode,edgeRows:[]};graphLibrary.users.push(d);selectSharedGraph4("user:"+d.id);$("edge-message").textContent="空のグラフを作成しました。";
+}
+function editorBind(){
+ const on=(id,fn)=>$(id).addEventListener("click",fn);
+ on("editor-vertex",()=>editorSetMode("vertex"));on("editor-edge",()=>editorSetMode("edge"));on("editor-graph-view",()=>editorSetView("graph"));on("editor-matrix-mode",()=>editorSetView("matrix"));
+ on("editor-directed",()=>convertGraphMode4("directed"));on("editor-undirected",()=>convertGraphMode4("undirected"));
+ on("editor-minus",()=>editorResize(graph.vertices.length-1));on("editor-plus",()=>editorResize(graph.vertices.length+1));$("vertex-count").addEventListener("change",e=>editorResize(Number(e.target.value)));
+ on("editor-new",editorNew);on("editor-undo",()=>editorTravel(true));on("editor-redo",()=>editorTravel(false));
+ $("edge-from").addEventListener("change",e=>editorSetPair(Number(e.target.value)||null,editor.b));$("edge-to").addEventListener("change",e=>editorSetPair(editor.a,Number(e.target.value)||null));
+ $("edge-direction").addEventListener("change",e=>{editor.draft=e.target.value;if(editorActual()==="none")editor.selected=null;editorHighlight();draw(1);});
+ on("add-random-edge",()=>{const c=editorRandomChoice(graph,graphMode);if(!c)return;editor.a=c.a;editor.b=c.b;editor.draft=c.direction;editor.selected=null;activeCycle=null;renderEditor();draw(1);$("edge-message").textContent="接続候補を設定しました。";});
+ on("add-edge",()=>{if(!editorPairValid()||editorActual()!=="none")return;const a=editor.a,b=editor.b,d=graphMode==="undirected"?"both":editor.draft;editor.selected=editorPairKey(a,b);editorCommit(next=>{next.rows.push([a,b,d]);},"辺を追加しました。");editorHighlight(true);});
+ $("initial-values-preset").addEventListener("change",editorBulkFields);on("initial-values-apply",bulkInitialValues);
+}
+
 const graphZoom={1:{mode:"fit",scale:1},2:{mode:"fit",scale:1},3:{mode:"fit",scale:1},4:{mode:"fit",scale:1}};
 function graphFitScale(stage){
  const box=$("graph-view"+stage),svg=$("graph"+stage),v=svg.viewBox.baseVal;
@@ -1630,22 +1910,32 @@ function draw(stage,animateMove=false){
   const nx=-dy/len,ny=dx/len,offset=graphMode==="directed"&&graph.edges.some(e=>e[0]===b&&e[1]===a)?9:0;
   const sx=u.x+dx/len*29+nx*offset,sy=u.y+dy/len*29+ny*offset;
   const tx=v.x-dx/len*29+nx*offset,ty=v.y-dy/len*29+ny*offset;
-  const highlight=activeCycle?cycleEdges.has(a+":"+b):false;
+  const highlight=Boolean(editor.mode==="vertex"&&activeCycle&&cycleEdges.has(a+":"+b))||editor.mode==="edge"&&editor.selected===editorPairKey(a,b);
   edges.appendChild(element("line",{x1:sx,y1:sy,x2:tx,y2:ty,
    "data-edge":a+":"+b,stroke:highlight?"#155c86":"#aab7c0","stroke-width":highlight?3:2,
    "marker-end":graphMode==="undirected"?"none":"url(#"+(highlight?"arrow1-active":"arrow1")+")"}));
+  const hit=element("line",{x1:sx,y1:sy,x2:tx,y2:ty,class:"editor-edge-hit",tabindex:0,role:"button","aria-label":"頂点"+a+"と頂点"+b+"の接続を編集"});
+  const edit=()=>editorSelectEdge(a,b);
+  hit.addEventListener("click",edit);hit.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();edit();$("edge-from").focus();}});edges.appendChild(hit);
  }
  replaceChildrenCompat($("edge-layer1"),edges);
+ const preview=$("editor-preview-layer");replaceChildrenCompat(preview);
+ if(editor.mode==="edge"&&!editor.selected&&editorPairValid()&&editorActual()==="none"){
+  const a=p.get(editor.a),b=p.get(editor.b),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+  const sx=a.x+dx/len*32,sy=a.y+dy/len*32,tx=b.x-dx/len*32,ty=b.y-dy/len*32;
+  if(editor.draft==="none")svgText(preview,(sx+tx)/2,(sy+ty)/2,"∅",{class:"editor-node-tag"});
+  else{const line=element("line",{x1:sx,y1:sy,x2:tx,y2:ty,class:"editor-preview"});
+   if(graphMode==="directed"){if(editor.draft==="left"||editor.draft==="both")line.setAttribute("marker-start","url(#arrow1-active)");if(editor.draft==="right"||editor.draft==="both")line.setAttribute("marker-end","url(#arrow1-active)");}preview.appendChild(line);}
+ }
  const nodes=document.createDocumentFragment();
  for(const id of graph.vertices){
-  const at=p.get(id),g=element("g",{class:"graph-vertex",tabindex:0,role:"button","aria-pressed":String(id===selectedVertex),
+  const at=p.get(id),chosen=editor.mode==="edge"?(editor.selected?editor.selected.split(":").map(Number).includes(id):id===editor.a||id===editor.b):id===selectedVertex,g=element("g",{class:"graph-vertex",tabindex:0,role:"button","data-editor-node":id,"aria-pressed":String(chosen),
    "aria-label":"頂点"+id+"。出辺"+(outgoing(graph,id).join("、")||"なし")+"。入辺"+(incoming(graph,id).join("、")||"なし")});
-  g.addEventListener("click",()=>selectVertex(id));
-  g.addEventListener("keydown",ev=>{
-   if(ev.key!=="Enter"&&ev.key!==" ")return;ev.preventDefault();selectVertex(id);
-   for(const child of $("vertex-layer1").children)if((child.getAttribute("aria-label")||"").startsWith("頂点"+id+"。")){child.focus();break;}
-  });
+  g.addEventListener("click",()=>editorSelectNode(id));
+  g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();editorSelectNode(id);editorFocusNode(id);}});
+  g.appendChild(element("circle",{cx:at.x,cy:at.y,r:42,fill:"transparent","pointer-events":"all"}));
   g.appendChild(element("circle",{class:"node-circle",cx:at.x,cy:at.y,r:25}));
+  if(editor.mode==="edge"&&chosen&&!editor.selected)svgText(nodes,at.x,at.y-34,id===editor.a?"A":"B",{class:"editor-node-tag"});
   const t=element("text",{x:at.x,y:at.y-7});t.textContent=String(id);g.appendChild(t);
   const val=element("text",{x:at.x,y:at.y+10,class:"node-initial-value"});
   val.textContent=initialDisplay(initialValue(graph,id));g.appendChild(val);
@@ -1907,35 +2197,11 @@ function renderCycles(){
  replaceChildrenCompat(list,frag);
  $("cycle-extra").hidden=found.length<=5;
 }
-function selectVertex(id){selectedVertex=id;activeCycle=null;renderCycles();draw(1);}
 function option(value,text){const e=document.createElement("option");e.value=String(value);e.textContent=String(text);return e;}
 function syncSelector(id,defaultValue){
  const e=$(id),old=Number(e.value)||defaultValue;replaceChildrenCompat(e);
  graph.vertices.forEach(v=>e.appendChild(option(v,v)));
  e.value=String(graph.vertices.includes(old)?old:graph.vertices[0]);
-}
-function renderEdges(){
- const frag=document.createDocumentFragment();
- for(const [a,b] of pairs(graph)){
-  const row=document.createElement("div");row.className="edge-row";
-  const left=document.createElement("span");left.className="left-vertex";left.textContent=a;
-  const choose=document.createElement("select");choose.setAttribute("aria-label","頂点"+a+"と"+b+"の辺");
-  const choices=graphMode==="undirected"?[["both","↔ 接続"],["none","∅ 削除"]]:
-   [["right","→"],["left","←"],["both","↔"],["none","∅ 削除"]];
-  choices.forEach(([v,label])=>choose.appendChild(option(v,label)));
-  choose.value=graphMode==="undirected"?"both":direction(graph,a,b);
-  choose.addEventListener("change",function(){
-   if(!prepareGraphEdit4()){renderEdges();return;}
-   setDirection(graph,a,b,this.value);graphChanged();
-   $("edge-message").textContent=this.value==="none"?"辺を削除しました。":"辺の接続・向きを変更しました。";
-  });
-  const right=document.createElement("span");right.textContent=b;
-  row.append(left,choose,right);frag.appendChild(row);
- }
- if(!pairs(graph).length){const p=document.createElement("p");p.className="muted";p.textContent="辺がありません。";frag.appendChild(p);}
- replaceChildrenCompat($("edge-list"),frag);
- $("edge-direction").disabled=graphMode==="undirected";
- if(graphMode==="undirected")$("edge-direction").value="both";
 }
 function pause(){
  if(timer!==null){clearTimeout(timer);timer=null;}
@@ -2001,9 +2267,22 @@ function nextDFSVertex(){
  }
  moveTo(2,target);
 }
+function unitProgress(history,index,isStop){
+ let completed=0,total=0;
+ for(let i=1;i<history.length;i++){
+  if(!isStop(history,i))continue;
+  total++;
+  if(i<=index)completed++;
+ }
+ return {completed,total};
+}
+function unitProgressLabel(history,index,vertex=false){
+ const p=unitProgress(history,index,vertex?(h,i)=>isDFSVertexStop(h[i]):isSuperstepEnd);
+ return (vertex?"頂点ステップ数 ":"処理SS数 ")+p.completed+" / "+p.total;
+}
 function playback(stage,animate=false){
  const index=stage===2?frameIndex:pregelIndex,hist=stage===2?frames:pregelHistory,prefix=stage===2?"dfs":"pregel";
- $(stage===2?"step-label":"pregel-step").textContent=(stage===2?"動作 ":"表示 ")+index+" / "+(hist.length-1);
+ $(stage===2?"step-label":"pregel-step").textContent=unitProgressLabel(hist,index,stage===2);
  $(prefix+"-prev").disabled=index===0||motion!==null;$(prefix+"-next").disabled=index>=hist.length-1||motion!==null;
  $(prefix+"-finish").disabled=index>=hist.length-1||motion!==null;
  $(prefix+"-play").disabled=index>=hist.length-1&&!isPlaying;
@@ -2856,9 +3135,11 @@ function graphChanged(){
  validate(graph);ensureStage4Graph(graph,graphMode);syncSelectedGraph4();
  stopStage4();stage4.frames=[];stage4.position=0;stage4.ready=false;
  $("vertex-count").value=String(graph.vertices.length);
- syncSelector("edge-from",1);syncSelector("edge-to",4);
  if(!graph.vertices.includes(selectedVertex))selectedVertex=graph.vertices[0];
- activeCycle=null;refreshGraphSelectors();renderInitialValues();renderEdges();renderCycles();draw(1);
+ if(!graph.vertices.includes(editor.a))editor.a=null;if(!graph.vertices.includes(editor.b)||editor.a===null)editor.b=null;
+ if(editor.selected&&!editor.rows.some(r=>editorPairKey(r[0],r[1])===editor.selected))editor.selected=null;
+ if(editorActual()!=="none")editor.draft=editorActual();else if(graphMode==="undirected")editor.draft="both";
+ activeCycle=null;refreshGraphSelectors();renderInitialValues();renderEditor();renderCycles();draw(1);
  resetDFS();resetPregel();
  renderStage4();saveWorkspace();
 }
@@ -3159,7 +3440,7 @@ function verifiedUserGraph4(d){
  if(!d||typeof d.id!=="string"||!/^g[0-9]+$/.test(d.id))throw Error("ユーザグラフIDが不正です");
  if(typeof d.name!=="string"||!d.name.trim()||d.name.length>60)throw Error("ユーザグラフ名が不正です");
  ensureStage4Graph(d.graph,d.mode);
- return{id:d.id,name:d.name.trim(),graph:clone(d.graph),mode:d.mode};
+ return{id:d.id,name:d.name.trim(),graph:clone(d.graph),mode:d.mode,edgeRows:editorStoredRows(d.graph,d.mode,d.edgeRows)};
 }
 // Shared inline definition-name editor for the graph and Compute selectors.
 function definitionNameEditor(config){
@@ -3203,6 +3484,7 @@ const computeNameEditor=definitionNameEditor({
  current:currentUserDefinition4,commit:renameUserDefinition4,refresh:refreshDefinitionSelector4
 });
 function refreshGraphSelectors(){
+ if(editor.pendingDelete!==null&&(!currentUserGraph()||currentUserGraph().id!==editor.pendingDelete))cancelGraphDelete4();
  const el=$("graph-preset1"),builtin=document.createElement("optgroup"),users=document.createElement("optgroup");
  builtin.label="組み込み（変更不可）";users.label="ユーザ定義";
  for(const [id,d] of Object.entries(GRAPH_BUILTINS))builtin.appendChild(option(id,d.name));
@@ -3212,14 +3494,12 @@ function refreshGraphSelectors(){
  $("graph-name1").value=d?d.name:"";
  $("graph-delete1").disabled=!d;
  $("graph-copy1").disabled=graphLibrary.users.length>=MAX_USER_GRAPHS;
- $("add-random-edge").disabled=randomEdgeCandidates(graph,graphMode).length===0;
- $("graph-mode1").value=graphMode;
  graphNameEditor.reset();
 }
 function createUserGraph4(){
  if(graphLibrary.users.length>=MAX_USER_GRAPHS)throw Error("ユーザグラフは最大"+MAX_USER_GRAPHS+"件です");
- const d={id:nextGraphId4(),name:defaultGraphName4(),graph:clone(graph),mode:graphMode};
- graphLibrary.users.push(d);graphLibrary.selectedId="user:"+d.id;refreshGraphSelectors();
+ const d={id:nextGraphId4(),name:defaultGraphName4(),graph:clone(graph),mode:graphMode,edgeRows:editor.rows.map(r=>r.slice())};
+ graphLibrary.users.push(d);graphLibrary.selectedId="user:"+d.id;editorUseHistory(graphLibrary.selectedId);refreshGraphSelectors();
  return d;
 }
 function prepareGraphEdit4(){
@@ -3228,32 +3508,21 @@ function prepareGraphEdit4(){
 }
 function syncSelectedGraph4(){
  const d=currentUserGraph();
- if(d){d.graph=clone(graph);d.mode=graphMode;}
+ if(d){d.graph=clone(graph);d.mode=graphMode;d.edgeRows=editor.rows.map(r=>r.slice());}
 }
 function selectSharedGraph4(id,persist=true){
  const d=graphRecord(id);if(!d)throw Error("グラフ定義が見つかりません");
- pause();stopStage4();graphLibrary.selectedId=id;graph=clone(d.graph);graphMode=d.mode;
+ pause();stopStage4();cancelGraphDelete4();editorReset();graphLibrary.selectedId=id;editorLoad(d);
  refreshGraphSelectors();graphChanged();
  $("edge-message").textContent="「"+d.name+"」を選択しました。全ページで共通です。";
  
  if(persist)saveWorkspace();
 }
 function convertGraphMode4(mode){
- if(mode!==graphMode&&["directed","undirected"].includes(mode)){
-  if(!prepareGraphEdit4()){refreshGraphSelectors();return;}
-  if(mode==="undirected"){
-   for(const [a,b] of pairs(graph))setDirection(graph,a,b,"both");
-  }
-  graphMode=mode;graphChanged();
-  const msg=mode==="undirected"?
-   "有向辺を無向辺に変換しました。以前の矢印方向は復元できません。":
-   "無向辺を双方向の有向辺に変換しました。必要なら個々の向きを変更してください。";
-  $("edge-message").textContent=msg;
- }
- refreshGraphSelectors();
+ if(mode!==graphMode&&["directed","undirected"].includes(mode))editorCommit(next=>{next.mode=mode;},mode==="undirected"?"無向グラフに切り替えました。":"有向グラフに切り替えました。");
 }
 function duplicateGraph4(){
- try{const d=createUserGraph4();graphChanged();
+ try{cancelGraphDelete4();const d=createUserGraph4();editorReset();graphChanged();
   $("edge-message").textContent="ユーザグラフ「"+d.name+"」を作成しました。";
   
  }catch(e){$("edge-message").textContent=e.message;}
@@ -3270,11 +3539,24 @@ function renameGraph4(stage){
  d.name=name;refreshGraphSelectors();saveWorkspace();
  $("edge-message").textContent="グラフ名を変更しました。";
 }
+function cancelGraphDelete4(){
+ editor.pendingDelete=null;$("editor-delete-confirm").hidden=true;$("editor-delete-question").textContent="";
+}
 function deleteGraph4(){
  const d=currentUserGraph();if(!d)return;
- if(typeof window.confirm==="function"&&!window.confirm("ユーザグラフ「"+d.name+"」を削除しますか？"))return;
- graphLibrary.users=graphLibrary.users.filter(x=>x.id!==d.id);
+ // Native confirm can be suppressed in embedded or preview browser contexts.
+ editor.pendingDelete=d.id;$("editor-delete-question").textContent="ユーザグラフ「"+d.name+"」を削除しますか？";
+ $("editor-delete-confirm").hidden=false;$("editor-delete-cancel").focus();
+}
+function confirmGraphDelete4(){
+ const d=currentUserGraph(),id=editor.pendingDelete;
+ cancelGraphDelete4();
+ if(!d||d.id!==id)return;
+ graphLibrary.users=graphLibrary.users.filter(x=>x.id!==id);
+ editor.histories.delete("user:"+id);
  selectSharedGraph4("builtin:SSSP");
+ $("edge-message").textContent="ユーザグラフ「"+d.name+"」を削除しました。";
+ $("graph-preset1").focus();
 }
 function graphKey4(g,mode){return mode+"|"+g.vertices.join(",")+"|"+g.edges.map(x=>x.join(":")).sort().join(",")+"|"+(g.values||defaultValues(g)).join(",");}
 function migrateGraph4(g,mode,name){
@@ -3288,7 +3570,7 @@ function migrateGraph4(g,mode,name){
 }
 function restoreGraphLibrary4(data){
  graphLibrary.selectedId="builtin:SSSP";graphLibrary.users=[];
- if(!data){graph=clone(DEFAULT_GRAPH);graphMode="directed";return;}
+ if(!data){editorLoad(GRAPH_BUILTINS["builtin:SSSP"]);return;}
  if(data.schema>=3){
   graphLibrary.users=data.graphLibrary.users.map(verifiedUserGraph4);
   let id=data.graphLibrary.selectedId;
@@ -3304,7 +3586,7 @@ function restoreGraphLibrary4(data){
    if(old&&!raw.graph.values)old.graph.values=defaultValues(old.graph,(data.main.start==null?1:data.main.start));
   }
   const d=graphRecord(id);if(!d)throw Error("保存済みグラフが見つかりません");
-  graphLibrary.selectedId=id;graph=clone(d.graph);graphMode=d.mode;return;
+  graphLibrary.selectedId=id;editorLoad(d);return;
  }
  // Previously ① and ④ had separate graphs. Keep both, plus every Compute graph.
  const legacy=clone(data.main.graph);legacy.values=(data.main.graph.values&&data.main.graph.values.slice())||defaultValues(legacy,(data.main.start==null?1:data.main.start));
@@ -3312,7 +3594,7 @@ function restoreGraphLibrary4(data){
  migrateGraph4(data.playground.graph,data.playground.mode,"旧④のグラフ");
  for(const d of data.userDefinitions||[])if(d.graph)migrateGraph4(d.graph,d.mode,"旧Compute「"+d.name+"」のグラフ");
  graphLibrary.selectedId=id;const item=graphRecord(id);
- graph=clone(item.graph);graphMode=item.mode;
+ editorLoad(item);
 }
 
 const stage4={
@@ -3335,7 +3617,7 @@ function storage4(){
 const stateStorage=storage4();
 stage4.storageAvailable=Boolean(stateStorage);
 function captureWorkspace(){
- return{schema:7,main:{graph:clone(graph)},
+ return{schema:8,main:{graph:clone(graph)},
   playground:{selectedId:stage4.selectedDefinitionId,graph:clone(graph),mode:graphMode,
    scenario:stage4.baseScenario,code:stage4.code,initializer:stage4.initializer,
    params:{...stage4.params}},
@@ -3343,7 +3625,7 @@ function captureWorkspace(){
    id:d.id,name:d.name,baseScenario:d.baseScenario,code:d.code,
    initializer:d.initializer,params:{...d.params}})),
   graphLibrary:{selectedId:graphLibrary.selectedId,users:graphLibrary.users.map(d=>({
-   id:d.id,name:d.name,graph:clone(d.graph),mode:d.mode}))}};
+   id:d.id,name:d.name,graph:clone(d.graph),mode:d.mode,edgeRows:editorStoredRows(d.graph,d.mode,d.edgeRows)}))}};
 }
 function readWorkspace(){
  if(!stateStorage)return null;
@@ -3356,6 +3638,7 @@ function saveWorkspace(){
  catch(e){
   stage4.storageAvailable=false;
   if($("p4-storage-status"))$("p4-storage-status").textContent="この環境では自動保存できません。変更内容は再アクセス時に復元されません。";
+  if($("editor-storage"))$("editor-storage").textContent="この環境では自動保存できません。変更内容は再アクセス時に復元されません。";
  }
 }
 function ensureStage4Graph(g,mode){
@@ -3600,7 +3883,7 @@ function renderStage4(){
  renderInitialRecommendation4();
  $("count4").textContent=graph.vertices.length+"頂点・"+(graphMode==="undirected"?pairs(graph).length+"無向辺":graph.edges.length+"有向辺");
  const f=stage4.frames[stage4.position];
- $("p4-position").textContent=f?"履歴 "+(stage4.position+1)+" / "+stage4.frames.length:"未実行";
+ $("p4-position").textContent=f?unitProgressLabel(stage4.frames,stage4.position):"未実行";
  renderAnalysis("p4-analysis",parallelAnalysis(stage4.frames,stage4.position,true));
  renderConfirmButton4();
  if(f)$("p4-status").textContent=f.note||"計算を表示しています。";
@@ -3795,7 +4078,7 @@ function applyStage4(){
 }
 
 function validateWorkspace4(data){
- if(!data||![1,2,3,4,5,6,7].includes(data.schema)||!data.main||!data.playground)throw Error("対応していない保存形式です");
+ if(!data||![1,2,3,4,5,6,7,8].includes(data.schema)||!data.main||!data.playground)throw Error("対応していない保存形式です");
  validate(data.main.graph);
  if(data.schema<4&&data.main.start!==null&&!data.main.graph.vertices.includes(data.main.start))throw Error("始点が存在しません");
  if(data.schema>=4&&!Array.isArray(data.main.graph.values))throw Error("初期valueがありません");
@@ -3924,31 +4207,7 @@ function setPage(n){
  window.scrollTo(0,0);
 }
 for(let n=2;n<=12;n++)$("vertex-count").appendChild(option(n,n));
-$("vertex-count").addEventListener("change",function(){
- if(Number(this.value)===graph.vertices.length)return;
- if(!prepareGraphEdit4()){this.value=graph.vertices.length;return;}
- resize(graph,Number(this.value));graphChanged();$("edge-message").textContent="頂点数を変更しました。";
-});
-$("add-edge").addEventListener("click",function(){
- const a=Number($("edge-from").value),b=Number($("edge-to").value),d=$("edge-direction").value;
- if(a===b){$("edge-message").textContent="異なる2頂点を選んでください。";return;}
- if(direction(graph,a,b)!=="none"){$("edge-message").textContent="既に接続しています。上の一覧で向きを変更してください。";return;}
- if(!prepareGraphEdit4())return;
- if(!setDirection(graph,a,b,graphMode==="undirected"?"both":d)){$("edge-message").textContent="辺を追加できません。";return;}
- graphChanged();$("edge-message").textContent="辺を追加しました。";
-});
-$("add-random-edge").addEventListener("click",()=>{
- if(!randomEdgeCandidates(graph,graphMode).length){
-  $("edge-message").textContent="追加できる辺がありません。";$("add-random-edge").disabled=true;return;
- }
- if(!prepareGraphEdit4())return;
- const edge=addRandomEdge(graph,graphMode);
- if(!edge){$("edge-message").textContent="追加できる辺がありません。";return;}
- graphChanged();
- $("edge-message").textContent=graphMode==="undirected"?
-  "頂点"+edge[0]+"と"+edge[1]+"の無向辺を追加しました。":
-  "頂点"+edge[0]+"→"+edge[1]+"の有向辺を追加しました。";
-});
+editorBind();
 // The sole graph editor is on ①. The selected graph is shared by all pages.
 $("graph-preset1").addEventListener("change",function(){
  try{selectSharedGraph4(this.value);}
@@ -3956,10 +4215,9 @@ $("graph-preset1").addEventListener("change",function(){
 });
 $("graph-copy1").addEventListener("click",duplicateGraph4);
 $("graph-delete1").addEventListener("click",deleteGraph4);
+$("editor-delete-cancel").addEventListener("click",()=>{cancelGraphDelete4();$("graph-delete1").focus();});
+$("editor-delete-ok").addEventListener("click",confirmGraphDelete4);
 graphNameEditor.bind();
-$("graph-mode1").addEventListener("change",function(){convertGraphMode4(this.value);});
-$("initial-values-preset").addEventListener("change",function(){$("initial-values-custom").hidden=this.value!=="custom";});
-$("initial-values-apply").addEventListener("click",bulkInitialValues);
 $("tab1").addEventListener("click",()=>setPage(1));
 $("tab2").addEventListener("click",()=>setPage(2));
 $("tab3").addEventListener("click",()=>setPage(3));
@@ -4024,7 +4282,7 @@ $("p4-prev-ss").addEventListener("click",()=>{stopStage4();previousStage4SS();})
 $("p4-next-ss").addEventListener("click",()=>{stopStage4();nextStage4SS();});
 $("p4-play").addEventListener("click",startStage4Auto);
 const saved=readWorkspace();
-if(saved&&[1,2,3,4,5,6,7].includes(saved.schema)&&saved.main){
+if(saved&&[1,2,3,4,5,6,7,8].includes(saved.schema)&&saved.main){
  try{
   validate(saved.main.graph);
   graph=clone(saved.main.graph);
