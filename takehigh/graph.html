@@ -7,14 +7,14 @@
 <link rel="license" href="https://www.apache.org/licenses/LICENSE-2.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f1f4f6">
+<meta name="theme-color" content="#e3e7ea">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' 'unsafe-eval' blob:;worker-src blob:;child-src blob:;style-src 'unsafe-inline';img-src data:;connect-src 'none';base-uri 'none';form-action 'none'">
 <title>グラフ処理</title>
 <style>
-:root{color-scheme:light;--prime-color:#155c86;--fg:#26333d;--muted:#64717b;--line:#d7dfe4;--soft:#f3f5f6;font:14px/1.48 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
+:root{color-scheme:light;--prime-color:#155c86;--page-bg:#e3e7ea;--common-bg:#e6e6e6;--card-bg:#f5f5f5;--deemphasized:#cccccc;--fg:#262626;--muted:#808080;--line:#bfbfbf;--soft:#f3f5f6;font:14px/1.48 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:#f1f4f6;color:var(--fg)}
-main{max-width:1280px;min-height:100vh;margin:0 auto;padding:0 18px 25px;background:#fff;border-left:1px solid #e4e9ed;border-right:1px solid #e4e9ed}
+body{margin:0;background:var(--page-bg);color:var(--fg)}
+main{max-width:1280px;min-height:100vh;margin:0 auto;padding:0 18px 25px;background:var(--card-bg);border-left:1px solid var(--line);border-right:1px solid var(--line)}
 h1,h2,h3,p{margin:0}a{color:var(--prime-color)}
 .topbar{min-height:55px;padding:10px 0 7px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 12px;flex:1;min-width:0}
@@ -23,14 +23,14 @@ h1,h2,h3,p{margin:0}a{color:var(--prime-color)}
 button,select{font:inherit;min-height:35px;padding:5px 9px;background:#fff;color:var(--fg);border:1px solid #adb9c2;border-radius:5px}
 button{cursor:pointer;font-weight:650;color:var(--prime-color);touch-action:manipulation}
 button:hover:not(:disabled){background:var(--soft)}
-button:disabled{color:#8b98a1;background:#f8f9fa;border-color:var(--line);cursor:not-allowed}
+button:disabled{color:var(--muted);background:#f8f9fa;border-color:var(--line);cursor:not-allowed}
 button.primary{background:var(--prime-color);color:white;border-color:var(--prime-color)}
 button.primary:hover:not(:disabled){background:#124c6e}
 button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-visible{outline:3px solid var(--prime-color);outline-offset:2px}
-.stage-nav{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,3fr);align-items:stretch;background:#fff;border-bottom:2px solid var(--line)}
+.stage-nav{position:sticky;top:0;z-index:15;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,3fr);align-items:stretch;background:var(--card-bg);border-bottom:2px solid var(--line)}
 .nav-group{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
 .nav-group:last-child{border-right:0}
-.nav-group-title{font-size:11px;color:#6b7882;font-weight:800;text-align:center;line-height:18px;background:#f5f8fa}
+.nav-group-title{font-size:11px;color:var(--muted);font-weight:800;text-align:center;line-height:18px;background:var(--common-bg)}
 .nav-group-buttons{display:grid;grid-template-columns:minmax(0,1fr);flex:1}
 .nav-group[data-stage="parallel"] .nav-group-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nav-group-buttons button{width:100%}
@@ -88,8 +88,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .ss-concept-legend .ss-key{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1.4px solid #aab7c0;background:#fff}
 .ss-concept-legend .ss-key.active{background:var(--prime-color);border-color:var(--prime-color)}
 .ss-concept-legend .ss-key-arrow{font-style:normal;color:var(--prime-color);font-size:17px;line-height:10px;vertical-align:-1px;font-weight:700;margin-right:2px}
-.ss-concept-legend .ss-key-vote{display:inline-flex;width:13px;height:13px;border-radius:50%;border:1.5px solid #64717b;color:#3f5567;font-size:9px;line-height:1;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-right:3px}
-.ss-concept-diagram .ss-node.active circle.ss-vote-mark{fill:#fff;stroke:#64717b;stroke-width:1.3}
+.ss-concept-legend .ss-key-vote{display:inline-flex;width:13px;height:13px;border-radius:50%;border:1.5px solid #808080;color:#3f5567;font-size:9px;line-height:1;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-right:3px}
+.ss-concept-diagram .ss-node.active circle.ss-vote-mark{fill:#fff;stroke:#808080;stroke-width:1.3}
 .ss-concept-diagram .ss-node.active text.ss-vote-letter{fill:#3f5567;font-size:9px;font-weight:800}
 @media(max-width:680px){
  .concept-layout.state-layout,.concept-layout.superstep-layout{grid-template-columns:minmax(0,1fr)}
@@ -138,7 +138,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 #sequential-pending{grid-area:pending;display:flex;min-width:0;align-items:flex-start;gap:var(--pending-card-gap);min-height:calc(var(--pending-card-height) + 2 * var(--pending-list-inset));overflow:hidden;border-block:1px solid #b8c6d0;padding:2px 3px}
 #sequential-pending-track.stack #sequential-pending{border-left:1px solid #b8c6d0}
 #sequential-pending-track.stack #sequential-pending>:first-child{margin-left:auto}
-.pending-item,#sequential-processing-value,.pending-empty,.pending-omitted{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--pending-card-width);height:var(--pending-card-height);border:1px solid #b8c6d0;border-radius:4px;padding:0 2px;font-size:12px;line-height:1.2;background:white;white-space:nowrap;color:#26333d}
+.pending-item,#sequential-processing-value,.pending-empty,.pending-omitted{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--pending-card-width);height:var(--pending-card-height);border:1px solid #b8c6d0;border-radius:4px;padding:0 2px;font-size:12px;line-height:1.2;background:white;white-space:nowrap;color:#262626}
 .pending-item.next{border-color:#155c86;background:#e8f1f6;font-weight:700}
 .pending-empty{color:var(--muted);border-color:transparent;background:transparent}
 .pending-omitted{color:var(--muted);border-style:dashed;background:transparent;font-size:11px;font-variant-numeric:tabular-nums}
@@ -186,7 +186,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .code-line .code-help-token:hover:not(:disabled){background:transparent}
 .code-line .code-help-token.help-selected,.code-line .code-help-token.help-selected:hover:not(:disabled){background:var(--prime-color);color:white;text-decoration-color:white}
 .code-line .code-help-token:focus-visible{outline:2px solid var(--prime-color);outline-offset:1px}
-.code-help-popup{position:fixed;z-index:40;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 20px));padding:12px 14px;border:1px solid var(--prime-color);border-radius:6px;background:white;color:var(--fg);box-shadow:0 4px 18px #26333d26;font:14px/1.6 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;overflow-wrap:anywhere}
+.code-help-popup{position:fixed;z-index:40;box-sizing:border-box;width:max-content;max-width:min(340px,calc(100vw - 20px));padding:12px 14px;border:1px solid var(--prime-color);border-radius:6px;background:var(--card-bg);color:var(--fg);box-shadow:0 4px 18px #26333d26;font:14px/1.6 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;overflow-wrap:anywhere}
 .code-help-popup[hidden]{display:none}
 .code-help-popup strong{display:block;color:var(--prime-color);font-size:13px;margin-bottom:4px}
 
@@ -211,12 +211,12 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 .run-card-current text,.run-card-current .run-row-value.updated,.run-card-first text{fill:#fff}
 .run-card-current line,.run-card-first line{stroke:#9ac2dc}
 .run-card-receive rect{stroke:#155c86;stroke-width:3}
-.pregel-run-card.run-card-current .run-row-value.updated{fill:#26333d}
+.pregel-run-card.run-card-current .run-row-value.updated{fill:#262626}
 .pregel-run-card.run-card-current .run-row-change{fill:#9ac2dc}
-.run-vertex-label{font-size:16px;font-weight:700;fill:#26333d}
-.run-row-label{font-size:12px;fill:#64717b;font-weight:400}
-.run-row-value{font-size:12px;fill:#26333d;font-weight:650}
-.run-card-status{font-size:12px;font-weight:650;fill:#26333d}
+.run-vertex-label{font-size:16px;font-weight:700;fill:#262626}
+.run-row-label{font-size:12px;fill:#808080;font-weight:400}
+.run-row-value{font-size:12px;fill:#262626;font-weight:650}
+.run-card-status{font-size:12px;font-weight:650;fill:#262626}
 .run-row-value.updated{fill:#155c86}
 @media(max-width:620px){.run-summary{grid-template-columns:1fr 1fr}.run-workspace .operations{display:block}.run-controls .field{flex-grow:1}}
 @media(max-width:920px){
@@ -453,10 +453,11 @@ button:focus-visible,select:focus-visible,a:focus-visible,.graph-vertex:focus-vi
 #page1 .editor-delete-confirm span{font-size:13px;overflow-wrap:anywhere}
 #page1 .editor-delete-confirm[hidden]{display:none}
 
+.deemphasized{color:var(--deemphasized)}
 </style>
 <style>
 [hidden]{display:none!important}
-.license-page{box-sizing:border-box;max-width:840px;margin:26px auto;padding:22px 24px;border:1px solid #d7dfe4;border-radius:6px;background:white;color:#26333d;font:14px/1.7 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
+.license-page{box-sizing:border-box;max-width:840px;margin:26px auto;padding:22px 24px;border:1px solid #bfbfbf;border-radius:6px;background:var(--card-bg);color:#262626;font:14px/1.7 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
 .license-page h1{font-size:22px;margin:0 0 18px}
 .license-page h2{font-size:16px;margin:16px 0 5px}
 .license-page p{margin:5px 0 11px}
@@ -639,10 +640,10 @@ SOFTWARE.
 <svg class="state-automaton" viewBox="0 0 440 138" role="img" aria-label="活性状態からvoteToHaltで停止状態へ、停止状態からメッセージ受信で活性状態に戻る">
 <circle cx="76" cy="72" r="35" fill="#e8f1f6" stroke="#155c86" stroke-width="2"/>
 <text x="76" y="67" text-anchor="middle" fill="#155c86" font-weight="700" font-size="17">活性</text>
-<text x="76" y="86" text-anchor="middle" fill="#26333d" font-size="12">Active</text>
+<text x="76" y="86" text-anchor="middle" fill="#262626" font-size="12">Active</text>
 <circle cx="364" cy="72" r="35" fill="#f3f5f6" stroke="#aab7c0" stroke-width="2"/>
-<text x="364" y="67" text-anchor="middle" fill="#26333d" font-weight="700" font-size="17">停止</text>
-<text x="364" y="86" text-anchor="middle" fill="#64717b" font-size="12">Halted</text>
+<text x="364" y="67" text-anchor="middle" fill="#262626" font-weight="700" font-size="17">停止</text>
+<text x="364" y="86" text-anchor="middle" fill="#808080" font-size="12">Halted</text>
 <path d="M112 52 H327" stroke="#155c86" stroke-width="2" fill="none"/>
 <path d="M319 46 L329 52 L319 58 Z" fill="#155c86"/>
 <text x="220" y="29" text-anchor="middle" font-size="13" font-weight="650" fill="#155c86">voteToHalt()</text>
@@ -2087,11 +2088,11 @@ function dfsNodeState(f,id){
 }
 function nodePaint(state){
  if(state==="current"||state==="activated")return{fill:"#155c86",stroke:"#155c86",text:"#fff"};
- if(state==="path")return{fill:"#e8f1f6",stroke:"#155c86",text:"#26333d"};
- if(state==="receive-new")return{fill:"#fff",stroke:"#155c86",text:"#26333d"};
- if(state==="receive-again")return{fill:"#e8f1f6",stroke:"#155c86",text:"#26333d"};
- if(state==="visited"||state==="reached")return{fill:"#e8f1f6",stroke:"#9bc2dc",text:"#26333d"};
- return{fill:"#fff",stroke:"#b8c6d0",text:"#26333d"};
+ if(state==="path")return{fill:"#e8f1f6",stroke:"#155c86",text:"#262626"};
+ if(state==="receive-new")return{fill:"#fff",stroke:"#155c86",text:"#262626"};
+ if(state==="receive-again")return{fill:"#e8f1f6",stroke:"#155c86",text:"#262626"};
+ if(state==="visited"||state==="reached")return{fill:"#e8f1f6",stroke:"#9bc2dc",text:"#262626"};
+ return{fill:"#fff",stroke:"#b8c6d0",text:"#262626"};
 }
 function runSegment(g,mode,p,a,b,rect=EXEC_CARD){
  const u=p.get(a),v=p.get(b),dx=v.x-u.x,dy=v.y-u.y,len=Math.hypot(dx,dy);
