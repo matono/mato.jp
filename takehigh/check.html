@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教材動作チェック｜竹園高校セミナー</title>
+<!-- Copyright 2026 Akiyoshi Matono (akiyoshi@mato.jp); SPDX-License-Identifier: Apache-2.0 -->
+<style>
+:root{color-scheme:light;--prime:#155c86;--bg:#e3e7ea;--card:#f5f5f5;--fg:#262626;--line:#bfbfbf;font:15px/1.35 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}main{max-width:1000px;margin:auto;padding:12px 16px;background:var(--card);min-height:100vh}header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid var(--prime);padding-bottom:5px}h1{font-size:22px;color:var(--prime);margin:0}h2{font-size:15px;margin:0 0 3px;color:var(--prime)}p{margin:5px 0}small{font-size:12px}#summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:6px 0;font-weight:700}#summary b{font-size:19px}.pass{color:#107c10}.fail{color:#b42318}.warn{color:#995800}.pending{color:#606060}#environment{font-size:12px;padding:5px 8px;background:#e6e6e6;overflow-wrap:anywhere}#checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:7px 0}.panel{min-width:0}.item{display:grid;grid-template-columns:minmax(115px,1fr) 50px minmax(80px,1.2fr);align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:3px 0;min-height:26px;font-size:12px}.status{font-weight:bold;text-align:center}.detail{overflow-wrap:anywhere}.visuals{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:5px 0;font-size:12px}.visuals>div{flex:1;display:flex;align-items:center;gap:6px;justify-content:center}.visuals svg{width:100px;height:35px}math{font-size:19px}.finish{border-top:1px solid var(--line);padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}button{font:inherit;background:var(--prime);color:white;border:0;border-radius:4px;padding:8px 13px;min-height:44px;cursor:pointer}button:disabled{opacity:.6}#tap{white-space:nowrap}#frames{position:fixed;left:-12000px;top:0;pointer-events:none}footer{font-size:11px;color:#606060;margin-top:5px}@media(max-width:650px){main{padding:8px}#checks{grid-template-columns:1fr;gap:8px}.visuals{flex-wrap:wrap}.finish{flex-wrap:wrap}h1{font-size:19px}}
+</style></head>
+<body><main>
+<header><h1>教材動作チェック</h1><small>竹園高校 2026 ／ Check 1</small></header>
+<noscript><p class="fail">JavaScriptが無効です。この画面を撮影してください。</p></noscript>
+<p id="instruction">自動で確認しています。iPadは横向きにしてください。</p>
+<div id="summary" aria-live="polite"><span id="progress">準備中</span><span class="pass">正常 <b id="pass">0</b></span><span class="warn">注意 <b id="warn">0</b></span><span class="fail">異常 <b id="fail">0</b></span></div>
+<div id="environment">環境の取得中</div>
+<div id="checks"><section class="panel"><h2>アクセス・ブラウザ</h2><div id="browser-rows"></div></section><section class="panel"><h2>実際の教材コード</h2><div id="material-rows"></div></section></div>
+<div class="visuals"><div>SVG <svg id="sample-svg" viewBox="0 0 120 40" aria-label="3頂点のグラフ"><path d="M20 20 L60 7 L100 20 M20 20 L100 20" fill="none" stroke="#155c86" stroke-width="2"/><g fill="#f5f5f5" stroke="#155c86"><circle cx="20" cy="20" r="9"/><circle cx="60" cy="7" r="6"/><circle cx="100" cy="20" r="9"/></g></svg></div><div>MathML <math id="sample-math" xmlns="http://www.w3.org/1998/Math/MathML"><mi>z</mi><mo>=</mo><munderover><mo>∑</mo><mi>i</mi><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi></math></div></div>
+<div class="finish"><strong id="finish" aria-live="polite">自動チェック終了後に撮影してください。</strong><button id="tap" type="button">タップ確認</button></div>
+<footer>氏名・アカウントの入力不要。結果はサーバーへ送信しません。教材の保存内容は変更しません。<br>教材コードは隔離フレームで検査します。通常画面の全操作・見た目の保証ではありません。</footer>
+</main><div id="frames" aria-hidden="true"></div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),rows={},states={};
+const groups=[["browser-rows",[["https","HTTPS / JS"],["viewport","画面サイズ"],["storage","LocalStorage"],["svg","SVG描画"],["math","MathML"],["tap","タップ操作"]]],["material-rows",[["index","Index / Version"],["slp-ui","SLP 初期化"],["slp-learn","SLP 学習・評価"],["mlp-ui","MLP 初期化"],["mlp-learn","MLP 学習・評価"],["graph-ui","Graph 初期化"],["graph-dfs","逐次実行"],["graph-pregel","Pregel実行"],["worker","Playground Worker"]]]];
+for(const [box,items] of groups)for(const [id,label] of items){const row=document.createElement("div");row.className="item";const a=document.createElement("span"),b=document.createElement("span"),c=document.createElement("span");a.textContent=label;b.className="status pending";b.textContent="待機";c.className="detail";c.textContent="—";row.append(a,b,c);$(box).append(row);rows[id]=[b,c];states[id]="pending"}
+function set(id,status,detail){if(!rows[id])return;states[id]=status;const [b,c]=rows[id];b.className="status "+status;b.textContent={pass:"正常",fail:"異常",warn:"注意",pending:"待機"}[status];c.textContent=String(detail||"").slice(0,100);for(const k of ["pass","warn","fail"])$(k).textContent=Object.values(states).filter(s=>s===k).length;const n=Object.keys(states).filter(k=>k!=="tap"&&states[k]==="pending").length;$("progress").textContent=n?"残り "+n+"項目":"自動チェック完了";if(!n){$("instruction").textContent=states.tap==="pending"?"右下のボタンを1回タップして、画面全体を撮影してください。":"画面全体を撮影してください。";$("finish").textContent=states.tap==="pending"?"タップ確認後、スクリーンショットを送ってください。":"この画面をスクリーンショットして送ってください。";}}
+const err=e=>String(e&&e.message||e||"不明なエラー").slice(0,100);
+function test(id,fn){try{set(id,"pass",fn())}catch(e){set(id,"fail",err(e))}}
+function env(){const w=innerWidth,h=innerHeight,ua=navigator.userAgent;const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);const os=ipad?"iPad系":/iPhone/.test(ua)?"iPhone":/Android/.test(ua)?"Android":"その他";const browser=/CriOS/.test(ua)?"Chrome iOS":/EdgiOS/.test(ua)?"Edge iOS":/FxiOS/.test(ua)?"Firefox iOS":/Version\/[\d.]+.*Safari/.test(ua)?"Safari":/AppleWebKit/.test(ua)?"WebKit系":"その他";const version=(ua.match(/Version\/([\d.]+)/)||[])[1]||"";$("environment").textContent=os+" ／ "+browser+" "+version+" ｜ Viewport "+w+"×"+h+" ｜ Screen "+screen.width+"×"+screen.height+" ｜ DPR "+devicePixelRatio+" ｜ Touch "+navigator.maxTouchPoints;set("viewport",w>=h?"pass":"warn",w+"×"+h+(w>=h?" 横":" 縦（横向き推奨）"))}
+addEventListener("resize",env);env();
+$("tap").addEventListener("click",()=>{set("tap","pass","ボタン入力OK");$("tap").textContent="確認済み";$("tap").disabled=true});
+set("https",location.protocol==="https:"?"pass":"warn",location.protocol+" / JS実行");
+test("storage",()=>{const key="takezono-check-"+Date.now()+"-"+Math.random();try{localStorage.setItem(key,"ok");if(localStorage.getItem(key)!=="ok")throw Error("読み戻し不一致");return "書込・読取・削除"}finally{localStorage.removeItem(key)}});
+test("svg",()=>{const b=$("sample-svg").querySelector("path").getBBox();if(!(b.width>0&&b.height>0))throw Error("描画領域なし");return "描画領域あり"});
+try{const m=$("sample-math"),r=m.getBoundingClientRect(),sum=m.querySelector("munderover"),over=sum.lastElementChild.getBoundingClientRect(),base=sum.firstElementChild.getBoundingClientRect();set("math",r.width>0&&sum.getBoundingClientRect().height>0&&over.top<base.top?"pass":"warn","数式を目視でも確認")}catch(e){set("math","warn",err(e))}
+const probes={slp:function(){
+ const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+ report("slp-ui",()=>{assert(MAILS.length===200&&FEATURE_DEFS.length===12&&document.querySelectorAll("#feature-list button[data-feature-mail]").length>0,"初期化");return "200通・12特徴"});
+ report("slp-learn",()=>{
+ selected=["B01","B02","B03","B06","B08","S01","S02","N03"];splitRnd();
+ assert(makeModel(4),"モデル初期化");const m=model;
+ assert(m.train.length===160&&m.test.length===40,"データ分割");
+ let i=m.order.findIndex(mail=>scoreOf(mail,m,m.w,m.b).y!==mail.y);
+ if(i<0){m.w=m.w.map(()=>0);m.b=0;i=m.order.findIndex(mail=>mail.y===0)}
+ assert(i>=0,"更新対象");m.cursor=i;m.base=null;
+ const mail=trainingSample(),x=vecOf(mail,m),d=mail.y-scoreOf(mail,m,m.w,m.b).y,w=m.w.slice(),b=m.b,steps=m.steps;
+ assert(d!==0&&autoStep()&&m.steps===steps+1,"1件学習");
+ assert(m.w.every((a,j)=>Math.abs(a-w[j]-m.eta*d*x[j])<1e-8)&&Math.abs(m.b-b-m.eta*d)<1e-8,"更新式");
+ renderLearn();freezeModel(6);
+ assert(model.frozen&&model.test.length===40&&document.querySelectorAll("#eval-rows tr").length===40,"テスト評価");
+ return "更新式・40通評価";
+ });
+},mlp:function(){
+ const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+ report("mlp-ui",()=>{assert(MAILS.length===200&&FEATURE_DEFS.length===12&&document.querySelectorAll("#feature-list button[data-feature-mail]").length>0,"初期化");return "200通・12特徴"});
+ report("mlp-learn",()=>{
+ selected=["B03","B08","S02","N01","N03"];splitRnd(false);assert(makeModel(4),"モデル初期化");const m=model;
+ assert(m.train.length===160&&m.test.length===40,"データ分割");
+ const before=JSON.stringify(m.net);
+ assert(autoStep()&&m.steps===1&&m.seen===8&&m.adam.t===1,"1バッチ学習");
+ assert(m.last&&Number.isFinite(m.last.beforeLoss)&&Number.isFinite(m.last.afterLoss)&&m.last.maxChange>0&&before!==JSON.stringify(m.net),"Adam更新");
+ renderLearn();freezeModel(6);assert(model.frozen&&document.querySelectorAll("#eval-rows tr").length===40,"テスト評価");return "8通学習・40通評価";
+ });
+},graph:function(){
+ const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const g={vertices:[1,2,3,4],edges:[[1,2],[2,3],[1,3]],values:[-1,"Infinity","Infinity","Infinity"]},want=[0,1,1,Infinity],same=a=>a.length===4&&a.every((v,i)=>v===want[i]);
+ report("graph-ui",()=>{assert(graph.vertices.length>=2&&document.getElementById("vertex-count").value===String(graph.vertices.length),"グラフ初期化");setPage(2);assert(document.querySelector("#graph2 rect,#graph2 circle,#graph2 path"),"SVG");return "頂点・SVG"});
+ report("graph-dfs",()=>{for(const h of [dfsFrames(g,1),pendingFrames(g,1,"stack"),pendingFrames(g,1,"queue")])assert(h.length>1&&same(g.vertices.map(id=>h[h.length-1].nodeStates[id].value)),"最短距離不一致");return "DFS・Stack・BFS"});
+ report("graph-pregel",()=>{const h=pregelFrames(g,1),last=h[h.length-1];assert(last.phase==="done"&&same(last.states.map(n=>n.value)),"最短距離不一致");setPage(4);assert(document.querySelector("#graph3 rect,#graph3 circle,#graph3 path"),"SVG");return "SSSP・終了状態"});
+}};
+const expected={slp:["slp-ui","slp-learn"],mlp:["mlp-ui","mlp-learn"],graph:["graph-ui","graph-dfs","graph-pregel"]};
+async function get(name){const controller=typeof AbortController==="function"?new AbortController():null;let t;try{const req=fetch(new URL(name,location.href).href,{cache:"no-store",credentials:"same-origin",mode:"same-origin",...(controller?{signal:controller.signal}:{})}).then(async r=>{if(!r.ok)throw Error("HTTP "+r.status);const text=await r.text();if(!/<html\b/i.test(text))throw Error("HTML応答なし");return text});return await Promise.race([req,new Promise((_,rej)=>{t=setTimeout(()=>{if(controller)controller.abort();rej(Error("取得タイムアウト"))},12000)})])}finally{clearTimeout(t)}}
+function scriptTag(code){return "<"+"script>"+code+"<"+"/script>"}
+function runFrame(kind,html){
+ return new Promise(resolve=>{
+ const ids=expected[kind],token="check-"+kind+"-"+Date.now()+"-"+Math.random(),f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts");f.width=Math.max(320,innerWidth);f.height=Math.max(320,innerHeight);f.title="隔離診断 "+kind;
+ let done=false,t;function finish(message){if(done)return;done=true;clearTimeout(t);removeEventListener("message",recv);f.remove();for(const id of ids)if(states[id]==="pending")set(id,"fail",message||"結果未受信");resolve()}
+ function recv(e){if(e.source!==f.contentWindow||!e.data||e.data.token!==token)return;const d=e.data;if(d.id&&ids.includes(d.id))set(d.id,d.status==="pass"?"pass":"fail",d.detail);if(d.done)finish(d.error)}
+ const start='(function(){const token='+JSON.stringify(token)+';window.__takezonoReport=function(id,status,detail){parent.postMessage({token,id,status,detail},"*")};window.__takezonoDone=function(error){parent.postMessage({token,done:true,error},"*")};window.addEventListener("error",e=>window.__takezonoDone(e.message||"初期化エラー"));window.addEventListener("unhandledrejection",e=>window.__takezonoDone(String(e.reason)));})();';
+ const probe=';{const report=(id,fn)=>{try{window.__takezonoReport(id,"pass",fn())}catch(e){window.__takezonoReport(id,"fail",String(e.message||e))}};try{('+probes[kind].toString()+')();window.__takezonoDone()}catch(e){window.__takezonoDone(String(e.message||e))}}';
+ const anchor=kind==="graph"?"syncResponsiveRunLayout();graphChanged();setPage(1);":"boot();\n})();";
+ if(html.split(anchor).length!==2){finish("教材の版・初期化位置が異なる");return}
+ html=html.replace(anchor,()=>kind==="graph"?anchor+probe:"boot();"+probe+"\n})();");
+ if(!/<head\b[^>]*>/i.test(html)){finish("headなし");return}
+ html=html.replace(/<head\b[^>]*>/i,x=>x+scriptTag(start));
+ addEventListener("message",recv);t=setTimeout(()=>finish("隔離実行タイムアウト"),20000);f.srcdoc=html;$("frames").append(f);
+ });
+}
+function actualWorker(html){
+ return new Promise((resolve,reject)=>{
+ const m=html.match(/<script\b[^>]*id=["']playground4-worker-source["'][^>]*>([\s\S]*?)<\/script>/i);if(!m){reject(Error("Workerソースなし"));return}
+ let worker,url,t,done=false;const finish=(e,v)=>{if(done)return;done=true;clearTimeout(t);if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);e?reject(e):resolve(v)};
+ try{url=URL.createObjectURL(new Blob([m[1]],{type:"text/javascript"}));worker=new Worker(url);
+ worker.onerror=e=>finish(Error(e.message||"Worker実行制限"));
+ worker.onmessage=e=>{const d=e.data;if(d&&d.type==="ready"){worker.postMessage({type:"run",token:1,body:"api.setValue(api.id + 10);\napi.voteToHalt();",graph:{vertices:[1,2],edges:[[1,2]],values:[0,0]},params:{}})}else if(d&&d.token===1){if(d.type==="error"||d.error||!d.complete||!d.frames||!d.frames.length){finish(Error(d.message||d.error||"実行未完了"));return}const last=d.frames[d.frames.length-1];if(last.phase!=="done"||last.states.length!==2||last.states[0].value!==11||last.states[1].value!==12){finish(Error("ユーザCompute結果不一致"));return}finish(null,"実Worker・自作Compute")}};
+ t=setTimeout(()=>finish(Error("Workerタイムアウト")),12000)}catch(e){finish(e)}
+ });
+}
+(async()=>{
+ try{const html=await get("index.html"),d=new DOMParser().parseFromString(html,"text/html"),version=d.querySelector('[aria-label="バージョン"]');if(!version||!d.querySelector('a[href="./ai.html"]')||!d.querySelector('a[href="./graph.html"]'))throw Error("版または教材リンクなし");set("index","pass",version.textContent.trim())}catch(e){set("index","fail",err(e))}
+ for(const [kind,name] of [["slp","ai.html"],["mlp","mlp.html"],["graph","graph.html"]]){
+ try{const html=await get(name);await runFrame(kind,html);if(kind==="graph"){try{set("worker","pass",await actualWorker(html))}catch(e){set("worker","fail",err(e))}}}
+ catch(e){for(const id of expected[kind])if(states[id]==="pending")set(id,"fail",err(e));if(kind==="graph")set("worker","fail","Graph取得不可")}
+ }
+})().catch(e=>{for(const k of Object.keys(states))if(k!=="tap"&&states[k]==="pending")set(k,"fail",err(e))});
+})();
+</script></body></html>
