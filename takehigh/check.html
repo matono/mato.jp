@@ -9,9 +9,10 @@
 :root{color-scheme:light;--prime:#155c86;--bg:#e3e7ea;--card:#f5f5f5;--fg:#262626;--line:#bfbfbf;font:15px/1.35 system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}main{max-width:1000px;margin:auto;padding:12px 16px;background:var(--card);min-height:100vh}header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid var(--prime);padding-bottom:5px}h1{font-size:22px;color:var(--prime);margin:0}h2{font-size:15px;margin:0 0 3px;color:var(--prime)}p{margin:5px 0}small{font-size:12px}#summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:6px 0;font-weight:700}#summary b{font-size:19px}.pass{color:#107c10}.fail{color:#b42318}.warn{color:#995800}.pending{color:#606060}#environment{font-size:12px;padding:5px 8px;background:#e6e6e6;overflow-wrap:anywhere}#checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:7px 0}.panel{min-width:0}.item{display:grid;grid-template-columns:minmax(115px,1fr) 50px minmax(80px,1.2fr);align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:3px 0;min-height:26px;font-size:12px}.status{font-weight:bold;text-align:center}.detail{overflow-wrap:anywhere}.visuals{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:5px 0;font-size:12px}.visuals>div{flex:1;display:flex;align-items:center;gap:6px;justify-content:center}.visuals svg{width:100px;height:35px}math{font-size:19px}.finish{border-top:1px solid var(--line);padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}button{font:inherit;background:var(--prime);color:white;border:0;border-radius:4px;padding:8px 13px;min-height:44px;cursor:pointer}button:disabled{opacity:.6}#tap{white-space:nowrap}#frames{position:fixed;left:-12000px;top:0;pointer-events:none}footer{font-size:11px;color:#606060;margin-top:5px}@media(max-width:650px){main{padding:8px}#checks{grid-template-columns:1fr;gap:8px}.visuals{flex-wrap:wrap}.finish{flex-wrap:wrap}h1{font-size:19px}}
 .report-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}.secondary{background:transparent;color:var(--prime);border:1px solid var(--prime)}#report-feedback{font-size:12px;margin:3px 0}#report-text{width:100%;height:160px;font:13px/1.4 monospace;resize:vertical}#report-manual{font-size:12px;margin-top:5px}#finish{display:block}@media(max-width:650px){.report-actions{justify-content:flex-start;flex-shrink:1}}
+.material-link{color:var(--prime);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}.material-link:hover,.material-link:focus-visible{text-decoration:underline}
 </style></head>
 <body><main>
-<header><h1>教材動作チェック</h1><small>竹園高校 2026 ／ Check 3</small></header>
+<header><h1>教材動作チェック</h1><a class="material-link" href="./index.html">教材一覧へ</a></header>
 <noscript><p class="fail">JavaScriptが無効です。akiyoshi@mato.jp 宛てに「教材動作チェックでJavaScriptが無効」とメールで報告してください。</p></noscript>
 <p id="instruction">自動で確認しています。iPadは横向きにしてください。</p>
 <div id="summary" aria-live="polite"><span id="progress">準備中</span><span class="pass">正常 <b id="pass">0</b></span><span class="warn">注意 <b id="warn">0</b></span><span class="fail">異常 <b id="fail">0</b></span></div>
@@ -26,7 +27,7 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),rows={},states={};
-const REPORT_TO="akiyoshi@mato.jp",CHECK_VERSION="3",statusText={pass:"正常",fail:"異常",warn:"注意",pending:"待機"};
+const REPORT_TO="akiyoshi@mato.jp",statusText={pass:"正常",fail:"異常",warn:"注意",pending:"待機"};
 const groups=[["browser-rows",[["https","HTTPS / JS"],["viewport","画面サイズ"],["storage","LocalStorage"],["svg","SVG描画"],["math","MathML"],["tap","タップ操作"]]],["material-rows",[["index","Index / Version"],["slp-ui","SLP 初期化"],["slp-learn","SLP 学習・評価"],["mlp-ui","MLP 初期化"],["mlp-learn","MLP 学習・評価"],["graph-ui","Graph 初期化"],["graph-dfs","逐次実行"],["graph-pregel","Pregel実行"],["worker","Playground Worker"]]]];
 for(const [box,items] of groups)for(const [id,label] of items){const row=document.createElement("div");row.className="item";const a=document.createElement("span"),b=document.createElement("span"),c=document.createElement("span");a.textContent=label;b.className="status pending";b.textContent="待機";c.className="detail";c.textContent="—";row.append(a,b,c);$(box).append(row);rows[id]=[b,c];states[id]="pending"}
 function remaining(){return Object.keys(states).filter(k=>k!=="tap"&&states[k]==="pending").length}
@@ -39,7 +40,7 @@ function set(id,status,detail){if(!rows[id])return;states[id]=status;const [b,c]
 function buildReport(){
  const verdict=overall(),subject="【"+verdict+"】竹園高校 教材動作確認";
  const version=states.index==="pass"?rows.index[1].textContent:"取得できず";
- const lines=["教材の動作確認を実施しました。","","■ 診断結果："+verdict,"正常 "+count("pass")+"／注意 "+count("warn")+"／異常 "+count("fail"),"診断ページ：Check "+CHECK_VERSION,"教材Version："+version,"","■ 実行環境",$("environment").textContent,"","■ 詳細"];
+ const lines=["教材の動作確認を実施しました。","","■ 診断結果："+verdict,"正常 "+count("pass")+"／注意 "+count("warn")+"／異常 "+count("fail"),"教材Version："+version,"","■ 実行環境",$("environment").textContent,"","■ 詳細"];
  for(const [,items] of groups)for(const [id,label] of items){const detail=rows[id][1].textContent;lines.push(label+"："+statusText[states[id]]+(detail&&detail!=="—"?"（"+detail+"）":""))}
  return {subject,body:lines.join("\n")};
 }
