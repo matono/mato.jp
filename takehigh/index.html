@@ -15,7 +15,10 @@
 body{margin:0;background:var(--page-bg);color:var(--fg)}
 main{max-width:1280px;min-height:100vh;margin:0 auto;padding:0 18px 26px;background:var(--card-bg);border-left:1px solid var(--line);border-right:1px solid var(--line)}
 h1,h2,p{margin:0}
-.topbar{min-height:55px;padding:10px 0 7px;border-bottom:1px solid var(--line)}
+.topbar{min-height:55px;padding:10px 0 7px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.topbar-title{min-width:0}
+.check-link{color:var(--prime-color);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:0 8px;margin-left:auto}
+.check-link:hover,.check-link:focus-visible{text-decoration:underline}
 .kicker{font-size:12px;font-weight:700;color:var(--muted)}
 h1{margin-top:3px;font-size:21px}
 .topbar h1{color:var(--prime-color)}
@@ -77,8 +80,11 @@ h1{margin-top:3px;font-size:21px}
 </script>
 <main>
  <header class="topbar">
-  <p class="kicker">茨城県立竹園高校｜2026年セミナー</p>
-  <h1>データの研究を体験しよう</h1>
+  <div class="topbar-title">
+   <p class="kicker">茨城県立竹園高校｜2026年セミナー</p>
+   <h1>データの研究を体験しよう</h1>
+  </div>
+  <a class="check-link" href="./check.html">教材動作チェック</a>
  </header>
  <p class="lead">AIによるメール分類の学習と、グラフ上の頂点が協力して計算する仕組みを、ブラウザで体験できる2つの教材です。</p>
  <nav class="materials" aria-label="体験教材の一覧">
@@ -95,7 +101,7 @@ h1{margin-top:3px;font-size:21px}
    <span class="open" aria-hidden="true">教材を開く →</span>
   </a>
  </nav>
-<footer class="copyright-footer"><small class="copyright-line">© 2026 Akiyoshi Matono (akiyoshi@mato.jp)</small><div class="footer-meta"><a href="?license" title="著作権とライセンス">License</a><span aria-label="バージョン">v1.3.1</span></div></footer>
+<footer class="copyright-footer"><small class="copyright-line">© 2026 Akiyoshi Matono (akiyoshi@mato.jp)</small><div class="footer-meta"><a href="?license" title="著作権とライセンス">License</a><span aria-label="バージョン">v1.3.2-alpha.feature-takezono-device-check-20261203.5</span></div></footer>
 </main>
 <script>
 (function(){
